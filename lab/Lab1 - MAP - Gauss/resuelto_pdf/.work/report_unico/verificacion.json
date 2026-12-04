@@ -1,0 +1,71 @@
+{
+  "pdf": "C:\\Users\\groli\\OneDrive\\Documents\\MATT\\Q2 - Tardor\\MLEARN\\LAB\\Lab1\\resuelto_pdf\\Mlearn_lab1_report_estudio.pdf",
+  "paginas": 25,
+  "figuras": 9,
+  "preguntas": 12,
+  "marcadores": [
+    [
+      1,
+      "Q1 Autovalores de una covarianza",
+      3
+    ],
+    [
+      1,
+      "Q2 Error al variar la SNR",
+      4
+    ],
+    [
+      1,
+      "Q3 Matrices de confusión",
+      6
+    ],
+    [
+      1,
+      "Q4 Curvas ROC",
+      7
+    ],
+    [
+      1,
+      "Q5 Distancia de Mahalanobis",
+      9
+    ],
+    [
+      1,
+      "Q6 QPSK con correlación cero",
+      11
+    ],
+    [
+      1,
+      "Q7 QPSK con correlación común",
+      15
+    ],
+    [
+      1,
+      "Q8 Comparar las dos covarianzas comunes",
+      18
+    ],
+    [
+      1,
+      "Q9 Covarianzas distintas por clase",
+      19
+    ],
+    [
+      1,
+      "Q10 Autovalores teóricos y muestrales",
+      20
+    ],
+    [
+      1,
+      "Q11 Forma de las nubes y regiones de decisión",
+      21
+    ],
+    [
+      1,
+      "Q12 Una clase con mucha más dispersión",
+      23
+    ]
+  ],
+  "codigo_ejecutado": "Q1-Q12, sin errores",
+  "metricas": "coinciden con las ejecuciones previas verificadas",
+  "revision_visual": "25 páginas revisadas; sin cortes, solapamientos ni fórmulas sin renderizar"
+}

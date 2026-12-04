@@ -1,0 +1,4 @@
+Class 1: theoretical=[0.0125 0.0375]; sample=[0.01176798 0.03691792]
+Class 2: theoretical=[0.025 0.025]; sample=[0.02549219 0.02630062]
+Class 3: theoretical=[0.0125 0.0375]; sample=[0.01275742 0.03901302]
+Class 4: theoretical=[0.005 0.045]; sample=[0.00508821 0.04599282]

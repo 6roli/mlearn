@@ -1,0 +1,2 @@
+Autovalores por fórmula: [0.0125 0.0375]
+Autovalores de la matriz: [0.0125 0.0375]

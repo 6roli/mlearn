@@ -1,0 +1,14 @@
+[
+  {
+    "notebook": "Mlearn_lab1_1.ipynb",
+    "celdas": 40,
+    "codigo_ejecutado": 20,
+    "figuras": 5
+  },
+  {
+    "notebook": "Mlearn_lab1_2.ipynb",
+    "celdas": 21,
+    "codigo_ejecutado": 10,
+    "figuras": 4
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "parte": 1,
+    "celdas_originales": 40,
+    "celdas_originales_ajustadas": 0,
+    "celdas_ejecutadas": 26,
+    "paginas_pdf": 19,
+    "figuras": 8,
+    "pdf": "Lab1_parte1_estudio.pdf",
+    "contenido_original_verificado": true,
+    "revision_visual_completada": true
+  },
+  {
+    "parte": 2,
+    "celdas_originales": 21,
+    "celdas_originales_ajustadas": 2,
+    "celdas_ejecutadas": 17,
+    "paginas_pdf": 26,
+    "figuras": 16,
+    "pdf": "Lab1_parte2_estudio.pdf",
+    "contenido_original_verificado": true,
+    "revision_visual_completada": true
+  }
+]

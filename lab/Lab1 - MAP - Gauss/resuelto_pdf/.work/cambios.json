@@ -1,0 +1,218 @@
+[
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_3",
+    "celda_original": 7,
+    "motivos": [
+      "SNR solicitado por el report: 3, 0, -3 y -10 dB; el comentario original decía 10 en lugar de -10."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,2 +1,3 @@\n-# Input a SNR value (3, 0, -3, 10):\n+# CAMBIO respecto a la celda original 7\n+# CAMBIO: SNR solicitado por Q2 a Q5\n SNR = 3"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_3",
+    "celda_original": 14,
+    "motivos": [
+      "Semilla para la permutación de NumPy, además de default_rng(seed=5)."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,6 @@\n+# CAMBIO respecto a la celda original 14\n from numpy.random import default_rng\n # initialize with a seed such that every execution will raise same random sequences of results\n rng = default_rng(seed=5)\n+# CAMBIO: hacer reproducible también la permutación de filas\n+np.random.seed(5)"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_3",
+    "celda_original": 28,
+    "motivos": [
+      "Corregir dos print que mostraban priors_ en lugar de means_; no afecta a las predicciones."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,5 @@\n+# CAMBIO respecto a la celda original 28\n+# CAMBIO: imprimir means_ en las líneas que anuncian medias\n # Create a linear discriminant analysis classifier\n from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n@@ -16,7 +18,7 @@\n y_tpred_lda = ldamodel.predict(X_train)\n \n print('LDA model priors:',ldamodel.priors_)\n-print('LDA model means:',ldamodel.priors_)\n+print('LDA model means:',ldamodel.means_)\n print('LDA models covariance:', ldamodel.covariance_)\n \n \n@@ -32,7 +34,7 @@\n y_tpred_qda = qdamodel.predict(X_train)\n \n print('QDA model priors:',qdamodel.priors_)\n-print('QDA model means:',qdamodel.priors_)\n+print('QDA model means:',qdamodel.means_)\n print('QDA models covariances:', qdamodel.covariance_)\n \n qda_error = 1. - accuracy_score(y_train,y_tpred_qda)"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_3",
+    "celda_original": 32,
+    "motivos": [
+      "np.mean(data) daba una media escalar incorrecta; usar axis=0. cov is None sustituye a if not cov. solve/einsum evita crear NxN; se conserva distancia cuadrada y promedio."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,19 +1,15 @@\n+# CAMBIO respecto a la celda original 32\n+# CAMBIO: media por variable y distancias cuadradas sin matriz NxN\n def mahalanobis(x=None, data=None, cov=None):\n-  x_minus_mu = x - np.mean(data)\n-  if not cov:\n-    cov = np.cov(data.T)\n-  inv_covmat = sp.linalg.inv(cov)\n-  left_term = np.dot(x_minus_mu, inv_covmat)\n-  mahal = np.dot(left_term, x_minus_mu.T)\n-  return mahal.diagonal()\n+    x_minus_mu = x - np.mean(data, axis=0)\n+    if cov is None:\n+        cov = np.cov(data.T, ddof=1)\n+    solved = sp.linalg.solve(cov, x_minus_mu.T, assume_a='pos').T\n+    return np.einsum('ij,ij->i', x_minus_mu, solved)\n \n-xdata0 = X_train[y_train==0]\n-xdata1 = X_train[y_train==1]\n-\n-md01 = mahalanobis(x = xdata0, data = xdata1)\n-mdist01 = np.mean(md01)\n-print(mdist01)\n-\n-md10 = mahalanobis(x = xdata1, data = xdata0)\n-mdist10 = np.mean(md10)\n-print(mdist10)\n+xdata0 = X_train[y_train == 0]\n+xdata1 = X_train[y_train == 1]\n+mdist01 = np.mean(mahalanobis(xdata0, xdata1))\n+mdist10 = np.mean(mahalanobis(xdata1, xdata0))\n+print('Train D2 0 a 1:', mdist01)\n+print('Train D2 1 a 0:', mdist10)"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_3",
+    "celda_original": 38,
+    "motivos": [
+      "Guardar ROC del test para insertarla en Q4."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,7 +1,11 @@\n+# CAMBIO respecto a la celda original 38\n # ROC curves\n fig, ax = plt.subplots(figsize=(10,4), nrows=1, ncols=2)\n ldaroc = RocCurveDisplay.from_estimator(ldamodel,X_test,y_test, ax=ax[0])\n ax[0].set_title('Linear discriminant classifier')\n qdaroc = RocCurveDisplay.from_estimator(qdamodel,X_test,y_test, ax=ax[1])\n ax[1].set_title('Quadratic discriminant classifier')\n+fig.suptitle(f'ROC en test SNR {SNR_DB} dB')\n+fig.tight_layout()\n+fig.savefig(WORK / 'figuras' / f'{RUN_TAG}_roc.png', dpi=160, bbox_inches='tight')\n plt.show()"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_0",
+    "celda_original": 7,
+    "motivos": [
+      "SNR solicitado por el report: 3, 0, -3 y -10 dB; el comentario original decía 10 en lugar de -10."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,2 +1,3 @@\n-# Input a SNR value (3, 0, -3, 10):\n-SNR = 3\n+# CAMBIO respecto a la celda original 7\n+# CAMBIO: SNR solicitado por Q2 a Q5\n+SNR = 0"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_-3",
+    "celda_original": 7,
+    "motivos": [
+      "SNR solicitado por el report: 3, 0, -3 y -10 dB; el comentario original decía 10 en lugar de -10."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,2 +1,3 @@\n-# Input a SNR value (3, 0, -3, 10):\n-SNR = 3\n+# CAMBIO respecto a la celda original 7\n+# CAMBIO: SNR solicitado por Q2 a Q5\n+SNR = -3"
+  },
+  {
+    "parte": 1,
+    "ejecucion": "p1_snr_-10",
+    "celda_original": 7,
+    "motivos": [
+      "SNR solicitado por el report: 3, 0, -3 y -10 dB; el comentario original decía 10 en lugar de -10."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,2 +1,3 @@\n-# Input a SNR value (3, 0, -3, 10):\n-SNR = 3\n+# CAMBIO respecto a la celda original 7\n+# CAMBIO: SNR solicitado por Q2 a Q5\n+SNR = -10"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 4,
+    "motivos": [
+      "Permutación reproducible con semilla 5."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,4 @@\n+# CAMBIO respecto a la celda original 4\n import pandas as pd             #import pandas with the alias pd\n import numpy as np              #import numpy with the alias np\n import seaborn as sns           #import seaborn with the alias sns\n@@ -6,3 +7,6 @@\n from numpy.random import default_rng\n # initialize a random seed such that every execution will raise same random sequences of results\n rng = default_rng(seed=5)\n+\n+# CAMBIO: semilla de la permutación de filas\n+np.random.seed(5)"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 7,
+    "motivos": [
+      "SNR 10 o 5 dB según las preguntas."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,6 +1,7 @@\n+# CAMBIO respecto a la celda original 7\n # Input a SNR value:\n SNR = 10\n-#SNR = 5\n+# SNR dB para esta ejecución\n \n # Design parameters\n dist=1.                # distance between classes mean"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 9,
+    "motivos": [
+      "Seleccionar caso 2 ro=0 / 0.5 o caso 3 [0.5,0,-0.5,0.8]."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,3 @@\n-ro = [0, 0, 0, 0 ]          # CASE 2\n-#ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2\n-#ro=[0.5, 0, -0.5, 0.8]     # CASE 3\n+# CAMBIO respecto a la celda original 9\n+# CAMBIO: correlaciones por clase del caso solicitado\n+ro = [0, 0, 0, 0]"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 14,
+    "motivos": [
+      "Guardar scatter para el report."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,4 @@\n+# CAMBIO respecto a la celda original 14\n # 2D scatter plot (not interactive in colab!)\n \n fig, ax = plt.subplots(figsize = (10,10))\n@@ -9,4 +10,5 @@\n \n plt.title(\"simple 2D scatter plot\")\n plt.legend()\n+fig.savefig(WORK / 'figuras' / f'{RUN_TAG}_scatter.png', dpi=160, bbox_inches='tight')\n plt.show()"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 18,
+    "motivos": [
+      "Sustituir rectas g_i=0 por fronteras g_i=g_j activas; no cambia las predicciones ni los errores."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,24 +1,29 @@\n-# coef_ : shape of (n_classes, n_features)\n-# intercept_ :  shape of (n_classes,)\n-\n-# Plot the hyperplanes: one vs all\n-fig, ax = plt.subplots(figsize = (10,10))\n-\n-col = ['tab:blue','tab:orange','tab:green','tab:red']\n-\n-for l,c, m in zip(np.unique(y_train),col,['s','x','o','+']):\n-    plt.scatter(X_train[y_train==l,0],\n-                X_train[y_train==l,1],\n-                c=c, marker=m,label='class %d' %l, alpha=0.5)\n-# marker=m\n-x1 = np.array([np.min(X_train[:,0], axis=0), np.max(X_train[:,0], axis=0)])\n-\n-# lines for class 0\n-for i, c in enumerate(col):\n-    b, w1, w2 = lda.intercept_[i], lda.coef_[i][0], lda.coef_[i][1]\n-    y1 = -(b+x1*w1)/w2\n-    plt.plot(x1,y1,c=c)\n-\n-plt.title(\"Scatter plot with decision boundaries\")\n-plt.legend()\n+# CAMBIO respecto a la celda original 18\n+# CAMBIO: fronteras LDA entre clases, donde sus discriminantes empatan\n+from itertools import combinations\n+fig, ax = plt.subplots(figsize=(7, 6))\n+colors = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red']\n+for k, color in enumerate(colors):\n+    ax.scatter(X_train[y_train == k, 0], X_train[y_train == k, 1],\n+               s=8, alpha=0.35, color=color, label=f'Clase {k+1}')\n+lo = X_train.min(axis=0) - 0.25\n+hi = X_train.max(axis=0) + 0.25\n+for i, j in combinations(range(4), 2):\n+    w = lda.coef_[i] - lda.coef_[j]\n+    b = lda.intercept_[i] - lda.intercept_[j]\n+    if abs(w[1]) > 1e-12:\n+        u = np.linspace(lo[0], hi[0], 1200)\n+        v = -(b + w[0]*u) / w[1]\n+    else:\n+        v = np.linspace(lo[1], hi[1], 1200)\n+        u = np.full_like(v, -b / w[0])\n+    pts = np.column_stack([u, v])\n+    scores = lda.decision_function(pts)\n+    active = (scores[:, i] >= scores.max(axis=1)-1e-8)\n+    ax.plot(np.where(active, u, np.nan), np.where(active, v, np.nan), 'k-', lw=1)\n+ax.set(xlim=(lo[0], hi[0]), ylim=(lo[1], hi[1]),\n+       xlabel='Feature 1', ylabel='Feature 2', title='Fronteras LDA entre clases')\n+ax.legend()\n+fig.tight_layout()\n+fig.savefig(WORK / 'figuras' / f'{RUN_TAG}_fronteras_lda.png', dpi=160)\n plt.show()"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 20,
+    "motivos": [
+      "Malla 300x300 en lugar de paso 0.001 (evita millones de puntos, especialmente en Q12); misma clasificación. Colores y etiquetas consistentes."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,42 +1,22 @@\n-# For the lineal model\n-\n-X = X_train\n-y = y_train\n-h = .001 # step size in the mesh\n-\n-\n-col = ['tab:blue','tab:orange','tab:green','tab:red']\n-#for idclass in range(0, n_classes):\n-#  idx = xlabs==idclass\n-#  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d' %idclass,alpha=0.5);\n-\n-\n-# create a mesh to plot in\n-x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1\n-y_min, y_max = X[:, 1].min() - 1, X[:, 1].max() + 1\n-xx, yy = np.meshgrid(np.arange(x_min, x_max, h),\n-                     np.arange(y_min, y_max, h))\n-\n-fig, ax = plt.subplots(figsize = (10,10))\n-\n-Z = lda.predict(np.c_[xx.ravel(), yy.ravel()])\n-\n-# Put the result into a color plot\n-Z = Z.reshape(xx.shape)\n-#plt.contourf(xx, yy, Z, colors = col, alpha=0.5)\n-plt.contourf(xx, yy, Z, cmap=plt.cm.tab10, alpha=0.2)\n-\n-# Plot also the training points\n-#plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.coolwarm)\n-for idclass in range(0, n_classes):\n-  idx = xlabs==idclass\n-  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d' %idclass,alpha=0.5);\n-\n-\n-plt.xlim(xx.min(), xx.max())\n-plt.ylim(yy.min(), yy.max())\n-plt.xticks(())\n-plt.yticks(())\n-plt.title('LDA boundaries')\n-\n+# CAMBIO respecto a la celda original 20\n+# CAMBIO: malla de visualización acotada y clases con colores coherentes\n+from matplotlib.colors import ListedColormap\n+model = lda\n+grid_x = np.linspace(X_train[:, 0].min()-0.5, X_train[:, 0].max()+0.5, 300)\n+grid_y = np.linspace(X_train[:, 1].min()-0.5, X_train[:, 1].max()+0.5, 300)\n+xx, yy = np.meshgrid(grid_x, grid_y)\n+Z = model.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)\n+fig, ax = plt.subplots(figsize=(7, 6))\n+colors = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red']\n+ax.contourf(xx, yy, Z, levels=[-0.5,0.5,1.5,2.5,3.5],\n+            cmap=ListedColormap(colors), alpha=0.18)\n+ax.contour(xx, yy, Z, levels=[0.5,1.5,2.5], colors='black', linewidths=0.7)\n+for k, color in enumerate(colors):\n+    ax.scatter(X_train[y_train==k, 0], X_train[y_train==k, 1],\n+               s=8, alpha=0.45, color=color, label=f'Clase {k+1}')\n+ax.set(xlabel='Feature 1', ylabel='Feature 2',\n+       title=f'LDA SNR {SNR_DB} dB - {RUN_TAG}')\n+ax.legend()\n+fig.tight_layout()\n+fig.savefig(WORK / 'figuras' / f'{RUN_TAG}_lda.png', dpi=160)\n plt.show()"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho0",
+    "celda_original": 21,
+    "motivos": [
+      "Malla 300x300 en lugar de paso 0.001 (evita millones de puntos, especialmente en Q12); misma clasificación. Colores y etiquetas consistentes."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,42 +1,22 @@\n-# For the quadratic model\n-\n-X = X_train\n-y = y_train\n-h = .001 # step size in the mesh\n-\n-\n-col = ['tab:blue','tab:orange','tab:green','tab:red']\n-#for idclass in range(0, n_classes):\n-#  idx = xlabs==idclass\n-#  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d' %idclass,alpha=0.5);\n-\n-\n-# create a mesh to plot in\n-x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1\n-y_min, y_max = X[:, 1].min() - 1, X[:, 1].max() + 1\n-xx, yy = np.meshgrid(np.arange(x_min, x_max, h),\n-                     np.arange(y_min, y_max, h))\n-\n-fig, ax = plt.subplots(figsize = (10,10))\n-\n-Z = qda.predict(np.c_[xx.ravel(), yy.ravel()])\n-\n-# Put the result into a color plot\n-Z = Z.reshape(xx.shape)\n-#plt.contourf(xx, yy, Z, colors = col, alpha=0.5)\n-plt.contourf(xx, yy, Z, cmap=plt.cm.tab10, alpha=0.2)\n-\n-# Plot also the training points\n-#plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.coolwarm)\n-for idclass in range(0, n_classes):\n-  idx = xlabs==idclass\n-  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d' %idclass,alpha=0.5);\n-\n-\n-plt.xlim(xx.min(), xx.max())\n-plt.ylim(yy.min(), yy.max())\n-plt.xticks(())\n-plt.yticks(())\n-plt.title('QDA boundaries')\n-\n+# CAMBIO respecto a la celda original 21\n+# CAMBIO: malla de visualización acotada y clases con colores coherentes\n+from matplotlib.colors import ListedColormap\n+model = qda\n+grid_x = np.linspace(X_train[:, 0].min()-0.5, X_train[:, 0].max()+0.5, 300)\n+grid_y = np.linspace(X_train[:, 1].min()-0.5, X_train[:, 1].max()+0.5, 300)\n+xx, yy = np.meshgrid(grid_x, grid_y)\n+Z = model.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)\n+fig, ax = plt.subplots(figsize=(7, 6))\n+colors = ['tab:blue', 'tab:orange', 'tab:green', 'tab:red']\n+ax.contourf(xx, yy, Z, levels=[-0.5,0.5,1.5,2.5,3.5],\n+            cmap=ListedColormap(colors), alpha=0.18)\n+ax.contour(xx, yy, Z, levels=[0.5,1.5,2.5], colors='black', linewidths=0.7)\n+for k, color in enumerate(colors):\n+    ax.scatter(X_train[y_train==k, 0], X_train[y_train==k, 1],\n+               s=8, alpha=0.45, color=color, label=f'Clase {k+1}')\n+ax.set(xlabel='Feature 1', ylabel='Feature 2',\n+       title=f'QDA SNR {SNR_DB} dB - {RUN_TAG}')\n+ax.legend()\n+fig.tight_layout()\n+fig.savefig(WORK / 'figuras' / f'{RUN_TAG}_qda.png', dpi=160)\n plt.show()"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho05",
+    "celda_original": 7,
+    "motivos": [
+      "SNR 10 o 5 dB según las preguntas."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,6 +1,7 @@\n+# CAMBIO respecto a la celda original 7\n # Input a SNR value:\n SNR = 10\n-#SNR = 5\n+# SNR dB para esta ejecución\n \n # Design parameters\n dist=1.                # distance between classes mean"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_rho05",
+    "celda_original": 9,
+    "motivos": [
+      "Seleccionar caso 2 ro=0 / 0.5 o caso 3 [0.5,0,-0.5,0.8]."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,3 @@\n-ro = [0, 0, 0, 0 ]          # CASE 2\n-#ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2\n-#ro=[0.5, 0, -0.5, 0.8]     # CASE 3\n+# CAMBIO respecto a la celda original 9\n+# CAMBIO: correlaciones por clase del caso solicitado\n+ro = [0.5, 0.5, 0.5, 0.5]"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_caso3_5",
+    "celda_original": 7,
+    "motivos": [
+      "SNR 10 o 5 dB según las preguntas."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,6 +1,7 @@\n+# CAMBIO respecto a la celda original 7\n # Input a SNR value:\n-SNR = 10\n-#SNR = 5\n+SNR = 5\n+# SNR dB para esta ejecución\n \n # Design parameters\n dist=1.                # distance between classes mean"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_caso3_5",
+    "celda_original": 9,
+    "motivos": [
+      "Seleccionar caso 2 ro=0 / 0.5 o caso 3 [0.5,0,-0.5,0.8]."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,3 @@\n-ro = [0, 0, 0, 0 ]          # CASE 2\n-#ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2\n-#ro=[0.5, 0, -0.5, 0.8]     # CASE 3\n+# CAMBIO respecto a la celda original 9\n+# CAMBIO: correlaciones por clase del caso solicitado\n+ro = [0.5, 0, -0.5, 0.8]"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_caso3_10",
+    "celda_original": 7,
+    "motivos": [
+      "SNR 10 o 5 dB según las preguntas."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,6 +1,7 @@\n+# CAMBIO respecto a la celda original 7\n # Input a SNR value:\n SNR = 10\n-#SNR = 5\n+# SNR dB para esta ejecución\n \n # Design parameters\n dist=1.                # distance between classes mean"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_caso3_10",
+    "celda_original": 9,
+    "motivos": [
+      "Seleccionar caso 2 ro=0 / 0.5 o caso 3 [0.5,0,-0.5,0.8]."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,3 @@\n-ro = [0, 0, 0, 0 ]          # CASE 2\n-#ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2\n-#ro=[0.5, 0, -0.5, 0.8]     # CASE 3\n+# CAMBIO respecto a la celda original 9\n+# CAMBIO: correlaciones por clase del caso solicitado\n+ro = [0.5, 0, -0.5, 0.8]"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_sigma30",
+    "celda_original": 7,
+    "motivos": [
+      "SNR 10 o 5 dB según las preguntas."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,6 +1,7 @@\n+# CAMBIO respecto a la celda original 7\n # Input a SNR value:\n SNR = 10\n-#SNR = 5\n+# SNR dB para esta ejecución\n \n # Design parameters\n dist=1.                # distance between classes mean"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_sigma30",
+    "celda_original": 9,
+    "motivos": [
+      "Seleccionar caso 2 ro=0 / 0.5 o caso 3 [0.5,0,-0.5,0.8]."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,3 @@\n-ro = [0, 0, 0, 0 ]          # CASE 2\n-#ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2\n-#ro=[0.5, 0, -0.5, 0.8]     # CASE 3\n+# CAMBIO respecto a la celda original 9\n+# CAMBIO: correlaciones por clase del caso solicitado\n+ro = [0.5, 0, -0.5, 0.8]"
+  },
+  {
+    "parte": 2,
+    "ejecucion": "p2_sigma30",
+    "celda_original": 10,
+    "motivos": [
+      "Q12: multiplicar sigma[0] por 30 antes de construir la covarianza de clase 1."
+    ],
+    "diff": "--- original\n+++ resuelto\n@@ -1,3 +1,4 @@\n+# CAMBIO respecto a la celda original 10\n  # M_Means matrix containing the QPSK mean vectors\n M_Means = 0.5 * dist * np.array([[1, 1],[1, -1], [-1, 1], [-1,-1]])\n \n@@ -14,6 +15,8 @@\n \n M_covar = np.zeros(shape=(4,2,2))\n sigma = sig * np.array([1,1,1,1])\n+# CAMBIO Q12: ANTES de construir M_covar\n+sigma[0] *= 30\n for i in range(0,n_classes):\n   M_covar[i,:,:] = sigma[i] / n_feat * np.array([[1, ro[i]],[ro[i],1]])\n "
+  }
+]

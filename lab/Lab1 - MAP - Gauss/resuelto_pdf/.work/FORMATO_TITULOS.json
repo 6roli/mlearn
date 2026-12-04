@@ -1,0 +1,26 @@
+[
+  {
+    "archivo": "Lab1\\Mlearn_lab1_1.ipynb",
+    "titulos_corregidos": 19,
+    "sha256_antes": "bd7b596b271e2ec4414dad916d65f1d6e0e0960a8fe6782456614c9da11b4887",
+    "sha256_despues": "56cf002682bbf27e27c40b8f2940ff83af167c4df01e90f3ffb572394e8b4871"
+  },
+  {
+    "archivo": "Lab1\\Mlearn_lab1_2.ipynb",
+    "titulos_corregidos": 8,
+    "sha256_antes": "d0ee885bced9197479af27b7130966f1e8cdd1e93b66f15b13a6eec57b9b08a1",
+    "sha256_despues": "f86b790e9fa8f91de3c8dfed68849cc76148373dc19e0f7b26ce55c0b9681727"
+  },
+  {
+    "archivo": "Lab1\\resuelto_pdf\\Mlearn_lab1_1_ejecutado.ipynb",
+    "titulos_corregidos": 19,
+    "sha256_antes": "316633315974a907185be2bb66be56841a581e8191a1fe54205d9661d41c24dd",
+    "sha256_despues": "83821fcb5789a880bd0aa1dfdef258c361c5770ab76eb6c331cfa52e24f9670b"
+  },
+  {
+    "archivo": "Lab1\\resuelto_pdf\\Mlearn_lab1_2_ejecutado.ipynb",
+    "titulos_corregidos": 8,
+    "sha256_antes": "ddac5bf434057825e8352263e0a15ef9823d4b3bf6a410fc0ef254dcbf5571a1",
+    "sha256_despues": "b441bb27e3fb07d4837ab2f5a30f6341c1428ef79cbca61e297a278ce00197f5"
+  }
+]

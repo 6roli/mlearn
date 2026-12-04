@@ -1,0 +1,16 @@
+[
+  {
+    "archivo": "Lab1_parte1_ejecuciones.pdf",
+    "paginas": 42,
+    "celdas_ejecutadas": 89,
+    "figuras": 20,
+    "verificacion": "OK"
+  },
+  {
+    "archivo": "Lab1_parte2_ejecuciones.pdf",
+    "paginas": 42,
+    "celdas_ejecutadas": 61,
+    "figuras": 20,
+    "verificacion": "OK"
+  }
+]

@@ -1,0 +1,6 @@
+rho = 0 TRAIN errors: {'LDA': 0.0022499999999999742, 'QDA': 0.0020000000000000018}
+Trace: 0.05
+Eigenvalues: [0.025 0.025]
+rho = 0.5 TRAIN errors: {'LDA': 0.0, 'QDA': 0.0}
+Trace: 0.05
+Eigenvalues: [0.0125 0.0375]

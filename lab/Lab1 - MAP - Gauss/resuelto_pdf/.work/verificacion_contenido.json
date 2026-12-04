@@ -1,0 +1,14 @@
+[
+  {
+    "parte": 1,
+    "celdas_ejecutadas": 89,
+    "figuras": 20,
+    "salidas_texto": 33
+  },
+  {
+    "parte": 2,
+    "celdas_ejecutadas": 61,
+    "figuras": 20,
+    "salidas_texto": 31
+  }
+]

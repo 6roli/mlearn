@@ -1,0 +1,2 @@
+Eigenvalues from the formula: [0.0125 0.0375]
+Eigenvalues of the matrix: [0.0125 0.0375]

@@ -1,0 +1,6 @@
+rho=0 errores TRAIN: {'LDA': 0.0022499999999999742, 'QDA': 0.0020000000000000018}
+Traza: 0.05
+Autovalores: [0.025 0.025]
+rho=0.5 errores TRAIN: {'LDA': 0.0, 'QDA': 0.0}
+Traza: 0.05
+Autovalores: [0.0125 0.0375]

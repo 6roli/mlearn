@@ -1,0 +1,4 @@
+Clase 1: teóricos=[0.0125 0.0375]; empíricos=[0.01176798 0.03691792]
+Clase 2: teóricos=[0.025 0.025]; empíricos=[0.02549219 0.02630062]
+Clase 3: teóricos=[0.0125 0.0375]; empíricos=[0.01275742 0.03901302]
+Clase 4: teóricos=[0.005 0.045]; empíricos=[0.00508821 0.04599282]

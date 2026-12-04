@@ -1,0 +1,71 @@
+{
+  "pdf": "C:\\Users\\groli\\OneDrive\\Documents\\MATT\\Q2 - Tardor\\MLEARN\\LAB\\Lab1\\resuelto_pdf\\Mlearn_lab1_report_estudio.pdf",
+  "pages": 30,
+  "figures": 16,
+  "questions": 12,
+  "language": "English",
+  "per_question": {
+    "Q1 Covariance eigenvalues": {
+      "first_page": 3,
+      "last_page": 4,
+      "figures": 1
+    },
+    "Q2 Error versus SNR": {
+      "first_page": 5,
+      "last_page": 6,
+      "figures": 1
+    },
+    "Q3 Confusion matrices": {
+      "first_page": 7,
+      "last_page": 8,
+      "figures": 1
+    },
+    "Q4 ROC curves": {
+      "first_page": 9,
+      "last_page": 10,
+      "figures": 1
+    },
+    "Q5 Mahalanobis distance": {
+      "first_page": 11,
+      "last_page": 12,
+      "figures": 1
+    },
+    "Q6 QPSK with zero correlation": {
+      "first_page": 13,
+      "last_page": 16,
+      "figures": 2
+    },
+    "Q7 QPSK with common correlation": {
+      "first_page": 17,
+      "last_page": 19,
+      "figures": 2
+    },
+    "Q8 Comparing the common covariances": {
+      "first_page": 20,
+      "last_page": 21,
+      "figures": 1
+    },
+    "Q9 Different class covariances": {
+      "first_page": 22,
+      "last_page": 23,
+      "figures": 1
+    },
+    "Q10 Theoretical and sample eigenvalues": {
+      "first_page": 24,
+      "last_page": 25,
+      "figures": 1
+    },
+    "Q11 Cluster shape and decision regions": {
+      "first_page": 26,
+      "last_page": 27,
+      "figures": 2
+    },
+    "Q12 One class with much larger variance": {
+      "first_page": 28,
+      "last_page": 30,
+      "figures": 2
+    }
+  },
+  "code_execution": "Q1-Q12, no errors",
+  "metrics": "Match previously verified executions"
+}
