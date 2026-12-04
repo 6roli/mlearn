@@ -6,3 +6,4 @@ debug.log
 *.log
 .vscode/
 ~$*
+.DS_Store
