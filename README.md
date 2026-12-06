@@ -42,8 +42,11 @@ py -3.13 -m venv .venv
 Después: doble clic en `iniciar_lab.bat`, o en PowerShell `.\iniciar_lab.ps1`.
 En VS Code, abre la carpeta `MLEARN`: el intérprete `.venv` se selecciona solo.
 
+## Recent exams
+
+`examens_recents/` contains five exam PDFs from 2021, 2022 (two versions), 2024 and 2025. Filenames containing `Solutions` or `solved` identify supplied solutions; the 2025 file is not labelled as solved.
+
 ## Pendiente
-- Exámenes de 2022 en adelante (para cuando quede poco para el examen).
 - Ejercicios de T4.3.
 
 ## Recursos
