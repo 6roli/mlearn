@@ -29,6 +29,8 @@ MLEARN/
 | T4.2 | SVM | 50 / 43 | Lab5 – SVM |
 | T4.3 | Neural Networks | 99 / 99 | Lab6 – NN |
 | T4.4 | Trees | 38 / 38 | Lab7 – DT/RF, Lab8 – Ensembles |
+| T5 | AI & ML | – / 60 | – |
+| T6 | Unsupervised | – / 74 | – |
 
 ## Entorno (labs)
 
