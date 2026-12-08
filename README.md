@@ -28,8 +28,8 @@ MLEARN/
 | T4.1 | KNN | 42 / 41 | Lab3 – KNN, Lab4 – Cross-Validation |
 | T4.2 | SVM | 50 / 43 | Lab5 – SVM |
 | T4.3 | Neural Networks | 99 / 99 | Lab6 – NN |
-| T4.4 | Trees | 38 / 38 | Lab7 – DT/RF, Lab8 – Ensembles |
-| T5 | AI & ML | – / 60 | – |
+| T4.4 | Trees | 38 / 38 | Lab7 – DT/RF |
+| T5 | Evaluation, Selection & Combination of Classifiers | – / 60 | Lab8 – Ensembles |
 | T6 | Unsupervised | – / 74 | – |
 
 ## Entorno (labs)

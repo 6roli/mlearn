@@ -1,4 +1,4 @@
-# T5_AI_ML_ejercicios.pdf
+# T5_ClassifierCombination_ejercicios.pdf
 
 ## Page 1
 
