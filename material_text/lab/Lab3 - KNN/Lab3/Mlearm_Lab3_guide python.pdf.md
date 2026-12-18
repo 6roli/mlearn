@@ -5,43 +5,57 @@
 MACHINE LEARNING FROM DATA
 
 
-                Lab Session 3 – K-Nearest Neighbors
+                                                Lab Session 3 – K-Nearest Neighbors
 
 
 
 
 
-1.   Goal ......................................................................................................................................................... 2
-2.   Instructions ............................................................................................................................................. 2
-3.   Introduction and previous study ............................................................................................................ 2
-4.   Zip-code dataset ..................................................................................................................................... 2
-   4.1.      Characteristics of the dataset ...................................................................................................... 2
-   4.2.      Classification using kNN ............................................................................................................... 3
-   4.3.    kNN with cross validation ............................................................................................................ 3
-5.  Feature scaling
+1.      Goal ......................................................................................................................................................... 2
+2.      Instructions ............................................................................................................................................. 2
+3.      Introduction and previous study ............................................................................................................ 2
+4.      Zip-code dataset ..................................................................................................................................... 2
+    4.1.             Characteristics of the dataset ...................................................................................................... 2
+    4.2.             Classification using kNN ............................................................................................................... 3
+    4.3.             kNN with cross validation ............................................................................................................ 3
+5.    Feature scaling
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 Lab 3: KNN
-Machine Learning from Data                                                             1
+Machine Learning from Data                                                                                                                                                                 1
 
 ## Page 2
 
 1. Goal
 
 The goal of this session is to
-    •   Use a non-parametric classifier, k-nearest neighbors
-    •   Test this method on an image dataset of handwritten digits
-    •   Implement a simple cross-validation strategy for hyperparameter selection
-    •   Learn to use Python pipelines
+    •    Use a non-parametric classifier, k-nearest neighbors
+    •    Test this method on an image dataset of handwritten digits
+    •    Implement a simple cross-validation strategy for hyperparameter selection
+    •    Learn to use Python pipelines
+
 
 2. Instructions
 
-    •   Download and uncompress the file Lab3.zip
-    •   Answer the questions in the document Mlearn_Lab3_report_surname.docx
-    •   Write the new code in the same Colab Notebook Mlearn_lab3_knn.ipynb
+    •    Download and uncompress the file Lab3.zip
+    •    Answer the questions in the document Mlearn_Lab3_report_surname.docx
+    •    Write the new code in the same Colab Notebook Mlearn_lab3_knn.ipynb
+
+
 
 3. Introduction and previous study
 
@@ -53,7 +67,9 @@ classes.
 
 We will use k-nearest neighbors, where we will have to choose an optimal value for the parameter k.
 
+
 4. Zip-code dataset
+
 
     4.1. Characteristics of the dataset
 The Zip code dataset can be found in this repository:
@@ -63,6 +79,7 @@ Each element in the dataset is a vector of d=256 features corresponding to the i
 image of a handwritten digit. Images are vectorized row by row. There are 10 classes corresponding to the
 10 digits (0, …, 9). The dataset is already split into training and test subsets. The training set contains 7291
 samples and the test set contains 2007 samples.
+
 This is the information provided by the authors:
 
    Normalized handwritten digits, automatically scanned from envelopes by the
@@ -75,27 +92,27 @@ This is the information provided by the authors:
 
    There are 7291 training observations and 2007 test observations, distributed
    as follows:
-            0    1   2   3   4   5   6   7   8   9 Total
+               0    1   2   3   4   5   6   7   8   9 Total
    Train 1194 1005 731 658 652 556 664 645 542 644 7291
-    Test  359  264 198 166 200 160 170 147 166 177 2007
+     Test  359  264 198 166 200 160 170 147 166 177 2007
 
 
 Lab 3: KNN
-Machine Learning from Data                                                             2
+Machine Learning from Data                                                                                  2
 
 ## Page 3
 
 or as proportions:
-            0    1   2    3    4    5    6    7    8    9
-   Train 0.16 0.14 0.1 0.09 0.09 0.08 0.09 0.09 0.07 0.09
-    Test 0.18 0.13 0.1 0.08 0.10 0.08 0.08 0.07 0.08 0.09
+                 0    1   2    3    4    5    6    7    8    9
+    Train 0.16 0.14 0.1 0.09 0.09 0.08 0.09 0.09 0.07 0.09
+     Test 0.18 0.13 0.1 0.08 0.10 0.08 0.08 0.07 0.08 0.09
 
-   Alternatively, the training data are available as separate files per digit
-   (and hence without the digit identifier in each row)
+    Alternatively, the training data are available as separate files per digit
+    (and hence without the digit identifier in each row)
 
-   The test set is notoriously "difficult", and a 2.5% error rate is excellent.
-   These data were kindly made available by the neural network group at AT&T
-   research labs (thanks to Yann Le Cunn).
+    The test set is notoriously "difficult", and a 2.5% error rate is excellent.
+    These data were kindly made available by the neural network group at AT&T
+    research labs (thanks to Yann Le Cunn).
 
 
 First, we will work with data in the original format (d=256). Then we will apply PCA and MDA to reduce
@@ -105,7 +122,9 @@ MDA).
 Next, we will apply a simple validation strategy for selecting the most appropriate value of k.
 
 
-    4.2. Classification using kNN
+
+     4.2. Classification using kNN
+
 
 Open Colab Notebook Mlearn_lab3_knn.ipynb
 
@@ -129,7 +148,8 @@ Q3. Repeat the previous analysis using PCA with d’=9 features, and MDA with d�
 method is the best for image reconstruction and which one is preferable for classification.
 
 
-    4.3. kNN with cross validation
+
+     4.3. kNN with cross validation
 
 In this section we will use MDA with d’=9 features.
 However, instead of using an arbitrary value of k in kNN, we will use GridsSearchCV validation with a
@@ -140,7 +160,7 @@ validation errors as a function of k. Use the optimal value of k to compute the 
 
 
 Lab 3: KNN
-Machine Learning from Data                                                             3
+Machine Learning from Data                                                                                               3
 
 ## Page 4
 
@@ -153,4 +173,4 @@ Read and run the code to learn about different strategies to scale data.
 
 
 Lab 3: KNN
-Machine Learning from Data                                                             4
+Machine Learning from Data                                                                          4

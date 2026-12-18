@@ -5,7 +5,6 @@
 Machine Learning from Data
 
 Lab 1: MAP and Gaussian data - Part 2
-
 2021 - 2023 - Veronica Vilaplana - GPI @ IDEAI Research group
 
 
@@ -14,15 +13,12 @@ probability
 
 Part2: Eigenvalues of the covariance matrix and cluster
 shape
-
 In this second part we will work with the QPSK modulation. Therefore, we have a
 classification problem with four classes and two features per class.
 
 We will consider two cases: covariances of all classes identical but arbitrary (case 2 studied
 in class) and different covariant matrices(case 3).
-
 In [1] · Código original · celda 4
-
   import pandas as pd             #import pandas with the alias pd
   import numpy as np              #import numpy with the alias np
   import seaborn as sns           #import seaborn with the alias sns
@@ -37,15 +33,11 @@ In [1] · Código original · celda 4
 1. Data generation
 
 Parameter initialization
-
 The parameter σ will be derived from the desired SNR, given as input:
-
 In [2] · Código original · celda 7
-
   # Input a SNR value:
   SNR = 10
   #SNR = 5
-
   # Design parameters
   dist=1.                # distance between classes mean
 
@@ -54,7 +46,6 @@ In [2] · Código original · celda 7
 n_classes = 4          # number of classes
   n_samples = 1000;      # number of samples per class
   n_feat = 2             # number of features per class
-
 
 To switch between case 2 and case 3, comment or un-comment the following lines
 
@@ -66,17 +57,15 @@ In [3] · Código original · celda 9
   #ro = [0.5, 0.5, 0.5, 0.5]  # CASE 2
   #ro=[0.5, 0, -0.5, 0.8]     # CASE 3
 
-
-
 In [4] · Código original · celda 10
 
-   # M_Means matrix containing the QPSK mean vectors
+    # M_Means matrix containing the QPSK mean vectors
   M_Means = 0.5 * dist * np.array([[1, 1],[1, -1], [-1, 1], [-1,-1]])
 
   # Energy computation
   energy = 0
   for i in range(0,n_classes):
-    energy = energy + np.dot(M_Means[i],M_Means[i])
+     energy = energy + np.dot(M_Means[i],M_Means[i])
   energy = energy / n_classes
 
   # Noise variance computation
@@ -87,24 +76,23 @@ In [4] · Código original · celda 10
   M_covar = np.zeros(shape=(4,2,2))
   sigma = sig * np.array([1,1,1,1])
   for i in range(0,n_classes):
-    M_covar[i,:,:] = sigma[i] / n_feat * np.array([[1, ro[i]],[ro[i],1]])
+     M_covar[i,:,:] = sigma[i] / n_feat * np.array([[1, ro[i]],[ro[i],1]])
 
   print(sigma)
   print(M_covar)
 
-
 [0.05 0.05 0.05 0.05]
 [[[0.025 0.   ]
-  [0.    0.025]]
+   [0.    0.025]]
 
- [[0.025 0.   ]
-  [0.    0.025]]
+[[0.025 0.   ]
+   [0.    0.025]]
 
- [[0.025 0.   ]
-  [0.    0.025]]
+[[0.025 0.   ]
+   [0.    0.025]]
 
- [[0.025 0.   ]
-  [0.    0.025]]]
+[[0.025 0.   ]
+   [0.    0.025]]]
 
 ## Page 3
 
@@ -118,10 +106,10 @@ In [5] · Código original · celda 12
   xdata = np.empty((0,n_feat), float)
   labels = np.empty((0), int)
   for i in range(0,n_classes):
-    ydata = rng.multivariate_normal(mean=M_Means[i,:], cov= M_covar[i,:,:], size= n_samples)
-    ylabels = i * np.ones((n_samples),dtype=int)
-    xdata = np.append(xdata, ydata, axis=0)
-    labels = np.append(labels, ylabels, axis=0)
+     ydata = rng.multivariate_normal(mean=M_Means[i,:], cov= M_covar[i,:,:], size= n_samples)
+     ylabels = i * np.ones((n_samples),dtype=int)
+     xdata = np.append(xdata, ydata, axis=0)
+     labels = np.append(labels, ylabels, axis=0)
 
   # shuffle data (xdata and labels, same order)
   rp = np.random.permutation(len(xdata))
@@ -130,7 +118,6 @@ In [5] · Código original · celda 12
 
   print(np.shape(xdatas))
   print(np.shape(xlabs))
-
 
 (4000, 2)
 (4000,)
@@ -145,8 +132,8 @@ In [6] · Código original · celda 14
   #ax = fig.add_subplot(111, projection='3d')
   col = ['tab:blue','tab:orange','tab:red','tab:green']
   for idclass in range(0, n_classes):
-    idx = xlabs==idclass
-    plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
+     idx = xlabs==idclass
+     plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
   %idclass,alpha=0.5);
 
   plt.title("simple 2D scatter plot")
@@ -175,53 +162,53 @@ In [7] · Código original · celda 16
 ## Page 5
 
 lda = LinearDiscriminantAnalysis(solver="svd",store_covariance=True)
-  ldamodel = lda.fit(X_train, y_train)
-  y_tpred_lda = ldamodel.predict(X_train)
+ldamodel = lda.fit(X_train, y_train)
+y_tpred_lda = ldamodel.predict(X_train)
 
-  print('LDA model priors:',ldamodel.priors_)
-  print('LDA model means:',ldamodel.means_)
-  print('LDA models covariance:', ldamodel.covariance_)
-
-
-  linear_error = 1. - accuracy_score(y_train,y_tpred_lda)
-  print('LDA error: %f' %linear_error)
-  print('LDA confusion matrix:')
-  print(confusion_matrix(y_train,y_tpred_lda))
+print('LDA model priors:',ldamodel.priors_)
+print('LDA model means:',ldamodel.means_)
+print('LDA models covariance:', ldamodel.covariance_)
 
 
-  # Quadratic Discriminant Analysis
-  qda = QuadraticDiscriminantAnalysis(store_covariance=True)
-  qdamodel = qda.fit(X_train, y_train)
-  y_tpred_qda = qdamodel.predict(X_train)
+linear_error = 1. - accuracy_score(y_train,y_tpred_lda)
+print('LDA error: %f' %linear_error)
+print('LDA confusion matrix:')
+print(confusion_matrix(y_train,y_tpred_lda))
 
-  print('QDA model priors:',qdamodel.priors_)
-  print('QDA model means:',qdamodel.means_)
-  print('QDA models covariances:', qdamodel.covariance_)
 
-  qda_error = 1. - accuracy_score(y_train,y_tpred_qda)
-  print('QDA error: %f' %qda_error)
-  print('QDA confusion matrix:')
-  print(confusion_matrix(y_train,y_tpred_qda))
+# Quadratic Discriminant Analysis
+qda = QuadraticDiscriminantAnalysis(store_covariance=True)
+qdamodel = qda.fit(X_train, y_train)
+y_tpred_qda = qdamodel.predict(X_train)
+
+print('QDA model priors:',qdamodel.priors_)
+print('QDA model means:',qdamodel.means_)
+print('QDA models covariances:', qdamodel.covariance_)
+
+qda_error = 1. - accuracy_score(y_train,y_tpred_qda)
+print('QDA error: %f' %qda_error)
+print('QDA confusion matrix:')
+print(confusion_matrix(y_train,y_tpred_qda))
 
 
 LDA model priors: [0.25 0.25 0.25 0.25]
 LDA model means: [[ 0.50322188  0.50442165]
- [ 0.50836109 -0.49587292]
- [-0.50210708  0.50336684]
- [-0.49582473 -0.49706698]]
+[ 0.50836109 -0.49587292]
+[-0.50210708  0.50336684]
+[-0.49582473 -0.49706698]]
 LDA models covariance: [[ 0.02558407 -0.00018018]
- [-0.00018018  0.0249871 ]]
+[-0.00018018  0.0249871 ]]
 LDA error: 0.002250
 LDA confusion matrix:
 [[ 999    0    1    0]
- [   0 1000    0    0]
- [   4    0  995    1]
- [   0    2    1  997]]
+[   0 1000    0    0]
+[   4    0  995    1]
+[   0    2    1  997]]
 QDA model priors: [0.25 0.25 0.25 0.25]
 QDA model means: [[ 0.50322188  0.50442165]
- [ 0.50836109 -0.49587292]
- [-0.50210708  0.50336684]
- [-0.49582473 -0.49706698]]
+[ 0.50836109 -0.49587292]
+[-0.50210708  0.50336684]
+[-0.49582473 -0.49706698]]
 QDA models covariances: [array([[ 0.02458298, -0.00046806],
        [-0.00046806,  0.02352551]]), array([[ 0.02625224, -0.00013171],
        [-0.00013171,  0.02548878]]), array([[ 0.02597611, -0.00058634],
@@ -230,9 +217,9 @@ QDA models covariances: [array([[ 0.02458298, -0.00046806],
 QDA error: 0.002000
 QDA confusion matrix:
 [[ 999    0    1    0]
- [   0 1000    0    0]
- [   3    0  996    1]
- [   0    2    1  997]]
+[   0 1000    0    0]
+[   3    0  996    1]
+[   0    2    1  997]]
 
 ## Page 6
 
@@ -253,17 +240,17 @@ In [8] · Código original · celda 18
   col = ['tab:blue','tab:orange','tab:green','tab:red']
 
   for l,c, m in zip(np.unique(y_train),col,['s','x','o','+']):
-      plt.scatter(X_train[y_train==l,0],
-                  X_train[y_train==l,1],
-                  c=c, marker=m,label='class %d' %l, alpha=0.5)
+         plt.scatter(X_train[y_train==l,0],
+                             X_train[y_train==l,1],
+                             c=c, marker=m,label='class %d' %l, alpha=0.5)
   # marker=m
   x1 = np.array([np.min(X_train[:,0], axis=0), np.max(X_train[:,0], axis=0)])
 
   # lines for class 0
   for i, c in enumerate(col):
-      b, w1, w2 = lda.intercept_[i], lda.coef_[i][0], lda.coef_[i][1]
-      y1 = -(b+x1*w1)/w2
-      plt.plot(x1,y1,c=c)
+         b, w1, w2 = lda.intercept_[i], lda.coef_[i][0], lda.coef_[i][1]
+         y1 = -(b+x1*w1)/w2
+         plt.plot(x1,y1,c=c)
 
   plt.title("Scatter plot with decision boundaries")
   plt.legend()
@@ -272,7 +259,6 @@ In [8] · Código original · celda 18
 ## Page 7
 
 Plotting decision regions
-
 We can make a different plot, where we classify all points on a 2D region around the sample
 data (labels are presented with different colors) and show a scatter plot of the sample
 (labels represented with different colors).
@@ -294,7 +280,6 @@ col = ['tab:blue','tab:orange','tab:green','tab:red']
 #  idx = xlabs==idclass
 #  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
 %idclass,alpha=0.5);
-
 
 # create a mesh to plot in
 x_min, x_max = X[:, 0].min() - 1, X[:, 0].max() + 1
@@ -318,7 +303,6 @@ for idclass in range(0, n_classes):
   plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
 %idclass,alpha=0.5);
 
-
 plt.xlim(xx.min(), xx.max())
 plt.ylim(yy.min(), yy.max())
 plt.xticks(())
@@ -337,13 +321,11 @@ In [10] · Código original · celda 21
   y = y_train
   h = .02 # Ajuste de memoria: original .001; solo cambia la resolución del dibujo
 
-
   col = ['tab:blue','tab:orange','tab:green','tab:red']
   #for idclass in range(0, n_classes):
   #  idx = xlabs==idclass
   #  plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
   %idclass,alpha=0.5);
-
 
   # create a mesh to plot in
 
@@ -369,7 +351,6 @@ for idclass in range(0, n_classes):
   idx = xlabs==idclass
   plt.scatter(xdatas[idx,0], xdatas[idx,1], color = col[idclass], label='class %d'
 %idclass,alpha=0.5);
-
 
 plt.xlim(xx.min(), xx.max())
 plt.ylim(yy.min(), yy.max())

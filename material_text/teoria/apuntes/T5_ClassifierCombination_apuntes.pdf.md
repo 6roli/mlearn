@@ -14,24 +14,28 @@
 
 ## Page 4
 
-In general:                                  regression
+In general:
+                                  regression
 
-              prediction      > classification
+                prediction       > classification
 
- AI                generation (ofcontents) → generative AI
- (UL)
-           activy → agents, 22M, ERM, R"...
+  AI
+                 generation   (ofcontents) →     generative AI
+(UL)
+
+                activy     →    agents, 22M, ERM, R"...
 
 ## Page 5
 
-feature vectors
-  y = FCI)
-                                Very  empirical we have to try a lot of.
+feature   vectors
 
-                                 * F modas
- class
-  predictive               * and also a  lot  o f  different features.
-(  variables)
+      y = FCI)
+                                         Very   empirical    we have      to   try   a lot    of.
+
+                                         * F   modas
+class
+predictive                               *   and also      a lot   o f different    features.
+( variables)
 
 ## Page 6
 
@@ -39,162 +43,115 @@ F
 F
 
 
-
-
-
-      ‒
+‒
 
 ## Page 7
 
-We  want  to  decirle  if  it is
+We      want      to decirle    if it   is
+                                                          2
+                                situation     ①     or          ⇒    This   implies
+                                  we     need      different      models
+   ①
 
-                         situation ①  or 2 ⇒ This implies
-
-                 we need  different models
-
- ①
-
-
-                   1? → F1
-
-
-
-
+                                    1? → F1
 
 ②
 
-
-                   2? → F2
+                                    2? → F2
 
 ## Page 8
 
 Complexity
 
- ◦  Complex  models → overfitting
+◦   Complex       models        → overfitting
 
- ◦  Simple  models → underfitting
+◦    Simple       models       →       underfitting
 
+                                                                 depending    on the model. _.
+For    the    example      of the        BOX-Tree:
 
-                                                      depending on the model. _.For the example of the BOX-Tree:
+±    pictures        {w., was
 
+                  To       Íixes
+                                                  ◦ venenos      decidir     que   modelo   es   mejor
+Considering     we have      two   models:
 
- ±  pictures    {w., was
+F1:   simple
+Fa:    complex            likelihood
+                                         Prior.
+                BAYES                                                                              indicaría          que      Fe
+Pr/Fi/D)        ¥     fCDIF,)-Pr (Fi)             f- (DIF)             >     1             )
+                                                                                                     es mejor
+  Pr (FID)           FCD/E)      Pr (E)           f (DIF)
 
-       To   Íixes
-                  ◦ venenos decidir  que modelo es  mejorConsidering we have  two models:
-
-F1: simple
- Fa:  complex        likelihood
-                                      Prior.           BAYES                                            indicaría que  Fe
- Pr/Fi/D)  ¥  fCDIF,)-Pr (Fi)             f- (DIF)   > 1       )
-                                                                 es mejor
-  Pr (FID)    FCD/E) Pr (E)       f (DIF)
-
-
-        database
+             database
 
 ## Page 9
 
-Pr                        F                      D                                                                              f                               D F                                                     1                                            (                                                                    (                                                                                    1 )                                                   )   Pr ( F1 )                                =
-                              Pr                        F                      D                               D F                                                     2                                            (                                                   )                                         Pr ( F2 )  f (                                                                                    2 )
+Simple model
+                                                     ↓                                  F2
 
+                                                                                                                              D
+µ Lo entiendo
+                                                                                                                                         C1
+                                                                                                                                  F1
+       ↓
+              f (DIF)       >   1
 
+               FCD/F)
 
-
-
-                                                Simple model
-                               ↓                 F2
-                                                           f ( D F1 )
-                                           D
-                                  f ( D F2 )µ Lo entiendo
-                                                                    C1
-                                                                    F1 ↓
-
-      f (DIF) > 1
-        FCD/F)
-
-
-                 Simple roll will not be able
-                   to classify inges  like this ⇒
+                  Simple roll will   not be able
+                    to classify   inges like this ⇒
 
 ## Page 10
 
 F(x)
-
-
 c = 2
-                      F1: simple model                             F2: complex modeld = 2
-                  10                                                                             10
+                           F1: simple model                                        F2: complex model
+d = 2
 
-                   8                                                                            8
+h(x) = 0
 
-                   6                                                                            6
 
-                   4                                                                            4
-
-                   2                                                                            2
-
- h(x) = 0     0                                                                            0
-                       -2                                                                                                  -2
-
-                       -4                                                                                                  -4
-
-                       -6                                                                                                  -6
-
-                       -8                                                                                                  -8
-
-                     -10                                                                                         -10
-                         -6        -4        -2      0       2      4      6      8      10                    -6        -4        -2      0       2      4      6      8      10
-
-           NN with a few neurons             NN with many neurons
+                      NN with a few neurons                                    NN with many neurons
 
 ## Page 11
 
-K ( h, D ) = K ( h ) + K ( D using h )
+K (h, D)=     K ( h)+K (D using h)
 
 
-
-
-
-•  h
-                                            K(h) = ·h
-•          D       h
-                                                                                                                               i ( N )                                  K(D using h) = 
-                                                                                                                                                        leaf nodes
-•                                                            K(h, D)
+• h
+                                                          K(h) = ·h
+•                       D            h
+                                                         K(D using h) =
+•                                                                            K(h, D)
 
 ## Page 12
 
 »
-                   train
-
-                      test
-
+                     train
+                     test
 
 
-                                                 sinkhole                                   Complex model
-Row: spit of the DB           →   QDA       QDA      ↓ LA
+                                                                                                     sinkhole
+                                                        Complex model
+                                                                 →       QDA               QDA           ↓ LA
+Row: spit of the DB
 
 ## Page 13
 
 Trade OFF   Between BIAS-VARIANCE
-                    ⇒ WE WANT LOW VARIANCE!                               to  depend on the data split
-we don't want the model
+
+we don't want the model to depend on the data split ⇒ WE WANT     LOW VARIANCE!
 
 ## Page 14
 
 TRADE OFF-GRÁFICA
 
+                                                                  test en"
+                                                                     variar"
 
-
-
-
-                                                               test en"
-
-                                                         variar"
-
-
-                                    BIAS
+                                                                     BIAS
 
 ## Page 15
 
@@ -208,8 +165,8 @@ TRADE OFF-GRÁFICA
 
 1nFnemnee
 
- tus
-  high variant
+tus
+high variant
 
 ## Page 18
 
@@ -225,35 +182,53 @@ TRADE OFF-GRÁFICA
 
 ## Page 20
 
-CAPTURE DIVERSITY  in OUR DAYA → Reduces variance
+CAPTURE    DIVERSITY    in OUR   DAYA     → Reduces        variance
 
+                                             splitting   DB    in the overlapping subsets
+in BAGGING →         generate diversity by
 
-                                      splitting DB  in the overlapping subsets    → generate diversity by
-in BAGGING
-
-                                                            on data  (bagging) &  on fecitres.
-                  generate diversity  by  randomizing In RF
+                                                            on data   (bagging)   &   on fecitres.
+                     generate   diversity by randomizing
+In RF
 
 ## Page 21
 
-Training on  = x1 , y1 , x 2 , y 2 ,    , x N , y N 
- 1 initialize K , m
- 2 for k = 1: K
- 3    Draw a bootstrap sample    k by randomly sampling n vectors with replacement from
- 4    Grow a decision tree Tk on    k
- 5                i. At each node
- 6          − Randomly select m features from the total d features
- 7          − Find the best feature and threshold among these m to split the node
- 8                ii. Recursively split the nodes until a stopping criterion is met
- 9     Sto re the trained tree Tk
+Training on              =x     ,y  ,x    ,y   ,    ,x    ,y   
+                               1    1    2    2         N     N
+
+ 1 initialize  K ,m
+
+ 2 for k    =1:K
+
+ 3          Draw a bootstrap sample                      by randomly sampling n vectors with replacement from
+                                                      k
+
+ 4          Grow a decision tree T               on
+                                               k         k
+
+ 5                 i. At each node
+
+ 6                     −Randomly select m features from the total d features
+
+ 7                     −Find the best feature and threshold among these m to split the node
+
+ 8                 ii. Recursively split the nodes until a stopping criterion is met
+
+ 9          Store the trained tree T
+                                               k
+
 10 end
 
 
 Prediction on a new vector
-    Classification: return majority voting among T1 ( x ), T2 ( x ),..., TK ( x )
 
-                                                 K
-   Regression: return average prediction                                                          1     Tk ( x )                                            K               k =1
+     Classification: return majority voting among T                            ( x),T   ( x),...,T     ( x)
+                                                                              1         2            K
+                                                                         K
+                                                                 1
+     Regression: return average prediction                                   T  ( x)
+                                                                 K            k
+                                                                    k=1
 
 ## Page 22
 
@@ -265,81 +240,102 @@ Prediction on a new vector
 
 ## Page 24
 
-la is trying  to capture shortcomings
-                                               Boosting         testBagging                                                                           of  C1, C2, (3..-CK-1                                                    ✗
+la is trying               to      capture               shortcomings
+                                                                                                                                                                     Boosting                                                  test
+Bagging                                                                                                                                                                                                                                                     of        C1, C2,      (3..-CK-1
+                                                                                                                                                                                                                                  ✗
 
-           "↳
-                           C
-                                     soft                  k
-                               ①                                             or     j                                                     n
-                     l                                      →                    soft or     y          TRAINS           Z          hard                                               :                           ② ante                               ③ 48a             where C,                      hard                                        Comb.            les                                                                                                                   .. not doing                 is not doing                          C4                                                                                                                        Combining                                                                          good             good
-                                                                            test
-                                         ↳
+                                           "↳
+                                                          C
+                                                                                        soft                                                                            k
+                                                                                                                                                                                               ①
+                                                                                         or                             j                                                                                                                                                                                                                          n
+                  l
+                                                             Z                                                                                                                                                                                                                                         soft or
+                                                                                                                                                                                                                                        →                                                                                                       y
+                      TRAINS
+                                                                                         hard
+                                                             :                                                                                                                                         ② ante
+                                                                                                                                                               ③ 48a                                                                                                                                    hard
+                                                                                        Comb.                                                                                                       where C,
+                         les                                                                                                                                   .. not doing                         is not    doing
+                                                           C4
+                                                                                                                                                                                                      good                                                                                            Combining
+                                                                                                                                                                  good
+                                                                                                                                                                          test
+                                                                                                                                                                                                                                                          ↳
 
 
 
 
+                                                                                                                                                                                                                                                             Cn
 
-                                                                               Cn
+
 
 
 Aduboost
 
-                     DB  to be taken
-Wie (i): probab  of ±:  in
-           for training in  CK
-                     N
-       Σ, Wn (i) =L  7h
-                         ¿=.
+                                                                                       DB           to       be        taken
+Wie (i): probab                                         of        ±:           in
 
-         M: #of  component  classifiers
+                             for training                       in          CK
+
+                                 N
+                               Σ, Wn (i) =L                                 7h
+
+                                ¿=.
+
+                             M:       #of                  component                   classifiers
 
 ## Page 25
 
-•           D1      n1        D
-•               C1
-•           D2      n2
-               C1:                                      C1
-                            n   n1
-•               C2
-•          D3
-    n  n1  n2        C1    C2
+•                                                 D
+                  D1          n1
+
+•
+                        C1
+
+•
+                  D2          n2
+
+                   C1:                                                           C1
+                                            n
+                                                n1
+
+•
+                        C2
+
+•
+                 D3
+     n
+          n1    n2              C1       C2
 
 •
 
 
-                              n2
+                                        n2
 
-                      n1
+                             n1
 
 ## Page 26
 
 xi
-
-                               xi
-
+                                          xi
 
 
 
-
-                                          M
-
-
-we use the ever to
-adapt  the probability
-
-
-
- The most difficult
-
- simples ⇒ ↑ W
-                       M
-                                 M
+                     to
+we use the    ever
+adapt      the probability
+The most difficult
+simples   ⇒    ↑ W
+                                                                                          M
 
 ## Page 27
 
-m: hypermntar  if we take
- a  los we comightaterfit.
+m: hypermntar     if we take
+
+a   los we     comightaterfit.
 
 ## Page 28
 
@@ -347,39 +343,37 @@ m: hypermntar  if we take
 
 ## Page 29
 
-Probabilities are increased                                                              Now we see they are corretly
-                                                                                    (will be taken          Classified in C2
-                                                            as samples
-                                                                      for Cz and
-                                                                           some  other)
-           O
+Probabilities are             increased
+                                                                                                           Now   we see      they are corretly
+                                                                                (will be taken              Classified    in C2
+                                                                                  as   samples
+                                                                                    for Cz and
+                                                                                    some other)
+                                                          O
 
 
 
 
 
- C1
+   C1
 (Stump)
 
 ## Page 30
 
 M
-               g                          h                                           ( x )    i = 1,..., c                                                  i (                  x ) = k                                                    k , i         k                                      k =1
-
-                 h                     x )    i = 1,..., c                   M , i (
-
-
-
-
-
-                 h                     x )    i = 1,..., c                                         3, i (
-
-
-                 h                     x )    i = 1,..., c                                        2, i (
+                                 g     x    =        h         ( x)    i    =1,...,c
+                                    i( )                 k  k ,i
+                                                
+k                                               k=1
+                                       h      ( x)    i    =1,...,c
+                                         M ,i
 
 
 
-                 h                     x )    i = 1,..., c                                            1, i (
+
+
+                                       h       x        i=1,...,c
+                                         1,i( )
 
 ## Page 31
 
@@ -390,12 +384,20 @@ M
 M
 
 
-                              Ck
-
-      E = 1/ 2 − G   for some G  0                k                k                      k
+                                                     Ck
 
 
-    M               M                     M                                                                             2E =   2 E            1 − E                =    1 − 4G                                                 2  exp                                −2  G                    k (                              k )                                                       k                                                                                 k                                                                                                                          k =1                           k =1                      k =1    
+              E   =1/ 2−G             for some   G           0
+                k                k                       k
+
+
+       M                              M                                  M
+                                                                                
+                                                      2                        2
+E  =        2   E     1−E         =         1−4G        exp       −2       G
+                   k(        k)                      k                        k
+                                                                     
+       k=1                           k=1                               k=1      
 
 ## Page 33
 
@@ -407,45 +409,57 @@ F(x)
 
 ## Page 35
 
-We  can see Junt  the classifiers we  have seem have  all different Nate:
+We      can     see    Junt       the    classifiers           we       have      seem       have       all      different              Nate:
 
- some are more  "circled"other  more "Step-sized"
+some     are   more      "circled"other         more "Step-sized"
 
-Proposal:  why don't we combine  the  different  natured classifiers.
+Proposal:          why     don't      we     combine      the      different       natured      classifiers.
 
-                                                            combination of discrimmnts: sin dar más importancia a  ninguno en concreto
+                                                                        combination of    discrimmnts: sin         dar más    importancia     a   ninguno     en concreto
 
-                                                 > creo que quería decir
-Method:  stacking    Vector of                                     size C
-                   different classifiers               Es %.:(11=1
+                                                                                   > creo    que   quería     decir
+                                                 Vector of
+Method:               stacking
+                                                      size    C
+                     different   classifiers                               Es   %.:(11=1
 
-                                           1) CI)
-                                      (I    get)   soft or                                        hard                          Caz
-                                              combining
-   train                 :                                                        Discriminants muy be weighted
-                                   Jules
+                                             1) CI)
+                                     (I
+                                                        soft or
+                                              get)
+                                                         hard
+                                     Caz
+                                                          combining
+     train
+                                      :
+                                                                                     Discriminants         muy be weighted
+                                                Jules
+                                        n
+          test                       c
 
-                           n       test                   c
-
-                                . & wagaia.rs
+                                                                                        . & wagaia.rs
 
 
-                             for discriminant  .. Another classifier
+  Another       classifier for discriminant          ..
 
 
-     9. cel           Blending
+          9. cel                           Blending
 
-                           classifier
+                                             classifier
 
-          9,'"
+                   9,'"
 
-                    Inc:\
+                               Inc:\
 
 ## Page 36
 
 c
-   g  = 1         kj
-  j =1
+
+
+      g      =1
+         kj
+
+j=1
 
 ## Page 37
 
@@ -467,7 +481,7 @@ Each one of
 
 Each one of the neurons
 
-is a classifier now
+is a classifier   now
 
 ## Page 42
 
@@ -480,21 +494,42 @@ is a classifier now
 ## Page 44
 
 p
-k    N
 
-                N    k        N − k                                   pˆ  = k / N                                             ML      Pr( k ) =                  1 − p )                   p  (
-                k 
+k             N
 
-    N                     pˆ ML
-        
 
-                p                  pˆ                                              ML
-     p − l , p + u                         
+                                                                            pˆ      =k/N
+                                                                               ML
 
-                                                        N ( p −l ) 
-                                                l                   N   k       N − k       Pr k / N  p −  =          p (1 − p )                                   2                                        k = 0    k 
-                                                              N ( p +u ) 
-                            u                         N   k       N − k       Pr k / N  p +   = 1 −          p (1 − p )                                     2                                             k = 0    k 
+
+
+           N
+
+                                     
+
+
+
+
+                                                               
+
+                                                                l
+                                                       N (p−)
+                                                                 
+                                                                   N
+                                               l                               k            N −k
+              Pr       k /N         p−          =                        p    (1−    p)
+                                                                      
+          2                                                k=0         k
+                                                                         
+                                                                      u
+                                                             N (p+    )
+                                                                        
+                                                                         N
+                                               u                                     k             N −k
+              Pr       k /N         p+           = 1−                           p   (1−     p)
+                                                                             
+          2                                                      k=0         k
+                                                                                
 
 ## Page 45
 
@@ -502,50 +537,56 @@ k    N
 
 ## Page 46
 
-≤ p-y')   Pe    Acaray    ½ ≥ Pr (En
-          Precision
-                                    + 81')         Recall   ⅔ ≥ Preto ≥P
+p-y')
+    Pe        Acaray
+                                         ½      ≥ Pr (En ≤
+
+              Precision
+
+             Recall                      ⅔       ≥ Preto ≥             P + 81')
 
 
 
-↑- confidence interval
-
-
-
-                                                        A
-      with 95%                        A         ü                                1
-                                                                 Pa   ↑
+↑    -   confidence interval
+                                                                             A
+                                                              A
+         with      95%                                                                          ü
+                                                                                        1
+                                                                   Pa   ↑
 
 ## Page 47
 
-Another way OF COMPARING
-                                           TWO  CLASSIFIERS
-
-
-
-
-
-               Left problem                                              Right problem
-
-
-
+Another                   way OF COMPARING
+                                                                                                                                                         TWO             CLASSIFIERS
+                      Left problem                                                                             Right problem
 
 
 https://en.wikipedia.org/wiki/McNemar%27s_test
 
 ## Page 48
 
-Right  problem   Left  problem
-
-                               why  Lo coses                                                                                      - MI  ◦ Model 1  wrong  40 cases
-                              42       "    30 Cases                        30 Cases   ◦ 12           "
+Right             problem
+         Left            problem
 
 
-                                                     Aquí en   cambio   Corrige 15observando  que   tipo de eaves  hue  mil Mz          →                                     ver  donde 42 se equivocaba
-veros que solo 1 91    lo corrige
-                                                         no podemos  decir  que  es eveles
- → M1  is "almost   useless"
-                                                    por  U2 Sigue surdo  dejar
+                                                                                                                  why           Lo coses
+                                                                                                -    MI
+   ◦    Model         1       wrong               40      cases
+
+                                                                                                       42              "        30 Cases
+                                                  30     Cases
+   ◦    12                         "
+
+
+                                                                                                   Aquí       en        cambio           Corrige     15
+observando        que    tipo   de    eaves        hue     mil     Mz
+                                                                               →
+                                                                                                    ver         donde          42      se    equivocaba
+veros    que    solo 1        91        lo corrige
+                                                                                                    no    podemos         decir        que     es     eveles
+
+→ M1           is   "almost        useless"
+                                                                                                    por      U2      Sigue         surdo          dejar
 
 ## Page 49
 
@@ -553,47 +594,61 @@ veros que solo 1 91    lo corrige
 
 ## Page 50
 
-     1         for n  d + 1
-                df ( n, d ) =         1      n − 1                             for n  d + 1                                  n −1          2         i = 0    i          
+        1           for nd    +1
+          
+                  d
+f ( n,  d)=  1       n−1
+          
+                               for n  d  +1
+            n−1          
+                 
+            2           i
+                i=0      
 
 
 
 
 
-    
-    ≈
+
+        
+
+      ≈
 
 ## Page 51
 
-detecta  el  3.8% de piezasEl modelo no
-                                  luce entrenado
- defectuosas. → el moro _
-           muchas más samples de "no defective"           con
-                         IMBALANCED
+detecta     el   3.8%    de piezas
+El modelo      no
+                                          luce   entrenado
+
+defectuosas.      →   el moro       _
+
+              muchas    más   samples    de   "no defective"
+          con
+
+                                             IMBALANCED
 
 ## Page 52
 
-AMBIGUITY MATRIX  DEL  Ejemplo  Anterior:
-                                                           C classes:
+AMBIGUITY          MATRIX           DEL      Ejemplo         Anterior:
+                                                                                                C   classes:
 
-                                                       C1    C2
-                                       Ni» Nj    for some    i, j  E 21,....ch
-
-                                                                              1
-                                                                  380
-                                                          9620
-                                                                                   samples
-                                                                             samples
-                                                                                Prewo) -9612%  3,8%# (Wi)
-
-
+                                                                                              C1         C2
+                                                                                                                  for   some    i, j E 21,....ch
+                                                                                                Ni»       Nj
+                                                                                               1
+                                                                                                          380
+                                                                                            9620
+                                                                                                          samples
+                                                                                           samples
+                                                                                          Prewo) -9612%     3,8%# (Wi)
 
 
-                                     −
+
+                                                           −
 
 
-                                                    
-                                                 specificity   Recall
+                                                                         
+                                                               specificity         Recall
 
 ## Page 53
 
@@ -609,57 +664,58 @@ Samples from 1
 
 ## Page 54
 
-We  cannot  compute  MAP  in this case  because:
+We cannot      compute   MAP    in this    case   because:
+   Pr (wilt)    ½    Pr (walk)
+                WZ
 
+    f (☒ 1W,)   Prewil   ≥    fcxiwal.fr Cwa)
 
-   Pr (wilt) ½  Pr (walk)
-           WZ
+                         Muy diferentes      →      Implicaciones?
+                         en   Imbalanced
+                           clases
 
+ALTERNATIVAS          A    MAP:
+② Bayesian Risk                cost function       gice) =-¿(11W)
 
-
-   f (☒ 1W,) Prewil ≥ fcxiwal.fr Cwa)
-
-
-
-                  Muy diferentes →  Implicaciones?
-                en Imbalanced
-                     clases
-
-
- ALTERNATIVAS A MAP:
-② Bayesian Risk  cost function  gice) =-¿(11W)
-
-
-③ NEYMAN-PEARSON:
+③     NEYMAN-PEARSON:
 
 ## Page 55
 
-para 2=2  Solo
-                                                                                 necesitamos
-                                                     c                                                    1 µ.
-                  minimize   t log z ( x )                                                          k k        k              −                        w
-                                                   k =1
+para 2=2    Solo
+                                                                                necesitamos
+                                                    c
+                                                                                 1 µ.
+                                minimize               t     logz     ( x)
+                                                          k k         k
+                                                −
+                                       w
+                                                   k=1
+
 
 
 
-               
-                                                   
+
+
+                           
+
+                                                                                          
 
 ## Page 56
 
 x’
 
 Se CREAN:
-                                                is a random value in (0,1)                                                                            x’= xi + (1-)xj Synthetic samples                                                             xi
+                                                                                                                                     is a random value in (0,1)
+                                                                                                          x’= xi + (1-)xj
+Synthetic samples                                                                         xi
+                                                                               xj
+Average samples)
 
-                                                                            xjAverage samples)
 
 
 
-
-
-                    Imbalanced Classification | Handling Imbalanced Data using Python
-                       (analyticsvidhya.com)
+                                   Imbalanced Classification | Handling Imbalanced Data using Python
+                                   (analyticsvidhya.com)
 
 ## Page 57
 
@@ -672,6 +728,7 @@ Se CREAN:
 ## Page 59
 
 https://www.youtube.com/watch?v=eRUEVYndh9c
+
 https://www.ajl.org/
 
 ## Page 60
@@ -681,20 +738,19 @@ https://www.ajl.org/
 ## Page 61
 
 Why this decision?
-                   Why not something else?
-                   When do you succeed?
-                   When do you fail?
-                   When can I trust you?
-                   How do I correct an error?
+                         Why not something else?
+                         When do you succeed?
+                         When do you fail?
+                         When can I trust you?
+                         How do I correct an error?
 
 
-
-                                                                          •  Saliency Maps
- Output                                                                •  Integrated Gradients
-prediction                                                              •  Activation Maximization
-                                                                          •  Occlusion Sensitivity
-     yi                                                                •  Class Activation Mapping
-                                                                          • LIME
+                                                   •  Saliency Maps
+Output                                             •  Integrated Gradients
+prediction                                         •  Activation Maximization
+                                                   •  Occlusion Sensitivity
+    yi                                             •  Class Activation Mapping
+                                                   •  LIME
 
 ## Page 62
 

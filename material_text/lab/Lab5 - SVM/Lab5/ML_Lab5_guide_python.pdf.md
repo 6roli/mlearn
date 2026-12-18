@@ -5,38 +5,51 @@
 MACHINE LEARNING FROM DATA
 
 
-              Lab Session 5 – Support Vector Machines
+                                          Lab Session 5 – Support Vector Machines
 
 
 
-1.   Goal ......................................................................................................................................................... 2
-2.   Instructions ............................................................................................................................................. 2
-3.   Introduction and previous study ............................................................................................................ 2
-4.  SPAM dataset ......................................................................................................................................... 2
-   4.1.      Characteristics of the dataset ...................................................................................................... 2
-   4.2.      Classification using SVM .............................................................................................................. 4
-   4.3.      Analysis of the classifier performance ......................................................................................... 5
+1.      Goal ......................................................................................................................................................... 2
+2.      Instructions ............................................................................................................................................. 2
+3.      Introduction and previous study ............................................................................................................ 2
+4.      SPAM dataset ......................................................................................................................................... 2
+    4.1.             Characteristics of the dataset ...................................................................................................... 2
+    4.2.             Classification using SVM .............................................................................................................. 4
+    4.3.             Analysis of the classifier performance ......................................................................................... 5
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     1
+Machine Learning from Data                                                                                                                                                                                    1
 
 ## Page 2
 
 1. Goal
 
 The goal of this session is to
-    •   Apply linear and non-linear Support Vector Machine classifiers
-    •   Analyze the classifier performance with different metrics
-    •   Use grid search for optimizing SVM hyperparameters
+    •    Apply linear and non-linear Support Vector Machine classifiers
+    •    Analyze the classifier performance with different metrics
+    •    Use grid search for optimizing SVM hyperparameters
+
 
 2. Instructions
 
-    •   Download and uncompress the file Mlearn_Lab5.zip
-    •   Answer the questions in the document Mlearn_Lab5_SVM_report_surname.doc
+    •    Download and uncompress the file Mlearn_Lab5.zip
+    •    Answer the questions in the document Mlearn_Lab5_SVM_report_surname.doc
+
+
 
 3. Introduction and previous study
 
@@ -51,7 +64,11 @@ non-linear versions of SVM, using different values of the regularization paramet
 
 In the second part, you will solve a binary classification problem using the SPAM dataset.
 
+
+
 4. SPAM dataset
+
+
 
     4.1. Characteristics of the dataset
 The SPAM dataset can be found in this repository: https://archive.ics.uci.edu/ml/datasets/Spambase.
@@ -78,7 +95,7 @@ provided by the dataset authors:
        25% of the spam passed through the filter.
 
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     2
+Machine Learning from Data                                                                                             2
 
 ## Page 3
 
@@ -134,73 +151,79 @@ considered spam (1) or not (0), i.e. unsolicited commercial e-mail.
 8. Missing Attribute Values: None
 
 9. Class Distribution:
-   Spam   1813  (39.4%)
-   Non-Spam  2788  (60.6%)
+    Spam   1813  (39.4%)
+    Non-Spam  2788  (60.6%)
 
 This file: 'spambase.DOCUMENTATION' at the UCI Machine Learning Repository
 https://archive.ics.uci.edu/ml/datasets/Spambase
 
+
 This table  shows the content of feature vector (dimension = 57)
-  Number   Feature                                 Number    Feature
-     1      word_freq_make:     continuous.                  30       word_freq_labs:     continuous.
+
+   Number      Feature                                                  Number       Feature
+
+      1        word_freq_make:         continuous.                         30        word_freq_labs:         continuous.
+
 
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     3
+Machine Learning from Data                                                                                                                             3
 
 ## Page 4
 
-2      word_freq_address:   continuous.                 31       word_freq_telnet:    continuous.
-     3       word_freq_all:     continuous.                    32      word_freq_857:     continuous.
-     4      word_freq_3d:      continuous.                   33      word_freq_data:     continuous.
-     5      word_freq_our:     continuous.                   34      word_freq_415:     continuous.
-     6      word_freq_over:     continuous.                   35      word_freq_85:      continuous.
-     7      word_freq_remove:    continuous.                 36      word_freq_technology:  continuous.
-     8       word_freq_internet:   continuous.                  37      word_freq_1999:     continuous.
-     9      word_freq_order:    continuous.                  38       word_freq_parts:    continuous.
-     10      word_freq_mail:     continuous.                   39      word_freq_pm:      continuous.
-     11      word_freq_receive:   continuous.                  40       word_freq_direct:    continuous.
-     12      word_freq_will:     continuous.                    41       word_freq_cs:      continuous.
-     13      word_freq_people:    continuous.                  42      word_freq_meeting:   continuous.
-     14      word_freq_report:    continuous.                  43       word_freq_original:   continuous.
-     15      word_freq_addresses:  continuous.                 44       word_freq_project:   continuous.
-     16      word_freq_free:     continuous.                   45      word_freq_re:      continuous.
-     17      word_freq_business:   continuous.                 46      word_freq_edu:     continuous.
-     18      word_freq_email:    continuous.                  47       word_freq_table:    continuous.
-     19      word_freq_you:     continuous.                   48      word_freq_conference:  continuous.
-     20      word_freq_credit:    continuous.                   49       char_freq_;:      continuous.
-     21      word_freq_your:     continuous.                   50       char_freq_(:      continuous.
-     22      word_freq_font:     continuous.                   51       char_freq_[:      continuous.
-     23      word_freq_000:     continuous.                   52       char_freq_!:      continuous.
-     24     word_freq_money:    continuous.                 53       char_freq_$:      continuous.
-     25      word_freq_hp:      continuous.                   54       char_freq_#:      continuous.
-     26      word_freq_hpl:     continuous.                   55       capital_run_length_average: continuous.
-     27      word_freq_george:    continuous.                  56       capital_run_length_longest: continuous.
-     28      word_freq_650:     continuous.                   57       capital_run_length_total:  continuous.
-     29      word_freq_lab:     continuous.
+2         word_freq_address:      continuous.                                  31          word_freq_telnet:       continuous.
+        3         word_freq_all:          continuous.                                  32          word_freq_857:          continuous.
+        4         word_freq_3d:           continuous.                                  33          word_freq_data:         continuous.
+        5         word_freq_our:          continuous.                                  34          word_freq_415:          continuous.
+        6         word_freq_over:         continuous.                                  35          word_freq_85:           continuous.
+        7         word_freq_remove:       continuous.                                  36          word_freq_technology:   continuous.
+        8         word_freq_internet:     continuous.                                  37          word_freq_1999:         continuous.
+        9         word_freq_order:        continuous.                                  38          word_freq_parts:        continuous.
+       10         word_freq_mail:         continuous.                                  39          word_freq_pm:           continuous.
+       11         word_freq_receive:      continuous.                                  40          word_freq_direct:       continuous.
+       12         word_freq_will:         continuous.                                  41          word_freq_cs:           continuous.
+       13         word_freq_people:       continuous.                                  42          word_freq_meeting:      continuous.
+       14         word_freq_report:       continuous.                                  43          word_freq_original:     continuous.
+       15         word_freq_addresses:    continuous.                                  44          word_freq_project:      continuous.
+       16         word_freq_free:         continuous.                                  45          word_freq_re:           continuous.
+       17         word_freq_business:     continuous.                                  46          word_freq_edu:          continuous.
+       18         word_freq_email:        continuous.                                  47          word_freq_table:        continuous.
+       19         word_freq_you:          continuous.                                  48          word_freq_conference:   continuous.
+       20         word_freq_credit:       continuous.                                  49          char_freq_;:            continuous.
+       21         word_freq_your:         continuous.                                  50          char_freq_(:            continuous.
+       22         word_freq_font:         continuous.                                  51          char_freq_[:            continuous.
+       23         word_freq_000:          continuous.                                  52          char_freq_!:            continuous.
+       24         word_freq_money:        continuous.                                  53          char_freq_$:            continuous.
+       25         word_freq_hp:           continuous.                                  54          char_freq_#:            continuous.
+       26         word_freq_hpl:          continuous.                                  55          capital_run_length_average: continuous.
+       27         word_freq_george:       continuous.                                  56          capital_run_length_longest: continuous.
+       28         word_freq_650:          continuous.                                  57          capital_run_length_total:   continuous.
+       29         word_freq_lab:          continuous.
 
 
-    4.2. Classification using SVM
+      4.2. Classification using SVM
 
 We will study the influence of the regularization parameter P in an SVM classifier. P is a real, positive
 number that controls the importance given to misclassified training samples. A large value of P tends to
 produce an overfitted model and increases the computational time. A very low value of P tends to
 produce an underfitted model with poor performance (for more information check lecture slides).
 Note that the P parameter is denoted as ‘C’ in the notebook, following the scikit-learn naming
-convention, and the parameter h for the gaussian kernel is denoted ‘gamma’.
+convention, and the parameter h for the gaussian kernel is denoted  ‘gamma’.
 
 Read the notebook Mlearn_lab5_SVM.ipynb and identify the following sections:
-      -   Dataset splitting into train (80%) and test (20%) subsets. The train set will be later split into train
-        (75%) and validation (25%) subsets.
-      -   Use of a linear SVM classifier with a fixed value for C
-      -   Use of a non-linear SVM classifier with a Gaussian kernel with fixed values for C and h.
+
+      -      Dataset splitting into train (80%) and test (20%) subsets. The train set will be later split into train
+             (75%) and validation (25%) subsets.
+
+      -      Use of a linear SVM classifier with a fixed value for C
+
+      -      Use of a non-linear SVM classifier with a Gaussian kernel with fixed values for C and h.
 
 Answer the following questions:
 
 
 
-
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     4
+Machine Learning from Data                                                                                                                                                       4
 
 ## Page 5
 
@@ -229,6 +252,8 @@ compare with the error obtained for the non-optimized Gaussian classifier (Q1) a
 optimized linear SVM (Q3).
 
 
+
+
     4.3. Analysis of the classifier performance
 
 To evaluate the performance of the binary classifier (here SPAM vs NON-SPAM o MAIL) we consider the
@@ -242,11 +267,14 @@ TN (True Negatives): number of MAIL samples classified as MAIL
 
 FN (False Negatives): number of SPAM samples classified as MAIL
 
-                                   FP + FNThe classification Error can be expressed as E =
-                                 TP + FP +TN + FN
+                                                        FP + FN
+The classification Error can be expressed as E =
+                                                  TP + FP +TN + FN
 
-                               TP + TNThe Accuracy is defined as Acc = 1−E =                                      , it is the proportion of samples correctly
-                           TP + FP + TN + FN
+
+                                                  TP + TN
+The Accuracy is defined as Acc = 1−    E =                         , it is the proportion of samples correctly
+                                            TP + FP + TN + FN
 classified among all classified samples).
 
 Error and Accuracy are simple and intuitive metrics, yet they may be poor measures for imbalanced data
@@ -257,24 +285,25 @@ Additional measures are Precision, Recall or Sensitivity, Specificity and F-Scor
 
 
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     5
+Machine Learning from Data                                                                                             5
 
 ## Page 6
 
-TP      #correctly classified as SPAM
-                   P =       =
-                       TP + FP        #classified as SPAM
+TP
+                                       P =
+                                             TP + FP = #corr#eccltalysscifliaesds iafiseSdPaAs MSPAM
 
-                         TP      #correctly classified as SPAM
-                   R =       =
-                       TP + FN           #total of SPAM
+                                                 TP
+                                       R =
+                                             TP + FN = #correc#tltyo tcallaossfifSiPedAaMs SPAM
 
-                        TN      #correctly classified as MAIL
-                       Sp =       =
-                      TN + FP           #total of MAIL
+                                                  TN
+                                       Sp =
+                                              TN + FP = #correc#tltyo tcallaossfiMfieAd IaLs MAIL
 
-                                     P⋅R
-                                                             Fscore = 2                                   P + R
+
+                                                             Fscore = 2 P⋅R
+                                                                         P + R
 
 In the following we will use the non-linear SVM with a Gaussian kernel with the optimal C and h
 parameters found in the previous section.
@@ -290,5 +319,15 @@ evaluating the classifier performance.
 
 
 
+
+
+
+
+
+
+
+
+
+
 Lab 5: Support Vector Machines
-Machine Learning from Data                                                                     6
+Machine Learning from Data                                                                                                                                6

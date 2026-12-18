@@ -3,29 +3,22 @@
 ## Page 1
 
 Machine learning
-
-                   Chapter 1
-
-                    Introduction
-
-
-
-
+                                                                             Chapter 1
+                                                                        Introduction
 
 © Universitat Politècnica de Catalunya - BarcelonaTech (UPC), 2025. Tots els drets reservats
 
 ## Page 2
 
-COSAS QUE PURDO SACAR DE AQUI:
+COSAS   QUE PURDO     SACAR     DE   AQUI:
 
-1)  Course  Overview
+1) Course    Overview
 
 2) ML tools
-
-3)  Type of LEARNING
-                                                                                                                                                                                                                     • Supervised
-                                                                                                                                     • unsupervised
-                                                                                                                                                  •  Reinforcement
+3)   Type    of   LEARNING
+                    • Supervised
+                     • unsupervised
+                     • Reinforcement
 
 ## Page 3
 
@@ -36,9 +29,7 @@ skill for our ancestors, and it gave them a clear evolutionary advantage.
 
 
 
-
-
-                                                                                                                               2
+                                                                                                 2
 
 ## Page 4
 
@@ -47,139 +38,106 @@ perception in which the ability to recognize familiar faces, including one's own
 face, is impaired, while other aspects of visual processing (e.g., object
 discrimination) and intellectual functioning (e.g., decision-making) remain intact.
 
-
-
-
-
                                                        Brain areas affected by prosopagnosia
-
-
 
 
 Nowadays, pattern recognition has evolved to automatic algorithms that can be
 applied in many scientific and technological fields, such as medical diagnosis,
 musicology, business, and financial sciences
-
-
-                                                                                                                                 3
+                                                                                                             3
 
 ## Page 5
 
 Objective
-
 To define learning techniques based on observed data with the
 objective of taking automatic smart decisions. The techniques
 are applicable to problems of very different nature.
 
 
 
-
-
- Goals…
- • Take better decisions than a human expert
- • Reduction of costs
+Goals…
+• Take better decisions than a human expert
+• Reduction of costs
 
 ## Page 6
 
 The art of winning an unfair game
-                           Billy Beane is the general manager of Oakland
-                          Athletics, which has lost another season in the
-                         baseball league. In 2002 he decides to relaunch the
-                    team and, with the help of the young Harvard
-                       graduated economist Peter Brand, will use statistical
-                       data to contract the most suitable players, instead of
-                        using the reports of experts. Oakland beats an old
-                        record of 20 consecutive victories in the Word Series.
+
+                            Billy Beane is the general manager of Oakland
+                            Athletics, which has lost another season in the
+                            baseball league. In 2002 he decides to relaunch the
+                            team and, with the help of the young Harvard
+                            graduated economist Peter Brand, will use statistical
+                            data to contract the most suitable players, instead of
+                            using the reports of experts. Oakland beats an old
+                            record of 20 consecutive victories in the Word Series.
 
 
- Two years later, the Boston
- Red Sox used the same
- methods and wins the World
- Series after 86 years.
+Two years later, the Boston
+Red Sox used the same
+methods and wins the World
+Series after 86 years.
 
- Why?
+Why?
 
 
-
-                                                                                                             5
+                                                                                                           5
 
 ## Page 7
 
-→ Problem pa los humimosCognitive biases
-                          are  no tiemen his miquins.     "prejuicios"
-
-                            ↳ + justs
-                                                      para decidir
-
-
-
-
-
-  Which figure is called bouba and which one kiki?
+→   Problem    pa   los humimos
+Cognitive biases
+                                   are   no tiemen    his miquins.
+     "prejuicios"
+                                                               ↳ + justs
+                                                               para decidir
 
 
 
+   Which figure is called bouba and which one kiki?
 
-                                                                                                                           6
+                                                                                       6
 
 ## Page 8
 
-biases
-congnitive
-50
-
-
-
-
-
-                                                                                                                              7
+7
+50 congnitive biases
 
 ## Page 9
 
 Fundamental causes of human irrational behavior
 
-
- -  Evolutionary causes: fear of loosing esteem,
+- Evolutionary causes: fear of loosing esteem,
    groupthink, conformism, shame,…
- -  Physiological causes: when we learn, some neurons
+- Physiological causes: when we learn, some neurons
    connect but some other existing connections weaken
- -  Mental sloth
- -  Unability to manage many variables simultaneously
- -  Unability to handle basic concepts of probability
-    calculus
- -  Self-interests
+- Mental sloth
+- Unability to manage many variables simultaneously
+- Unability to handle basic concepts of probability
+   calculus
+- Self-interests
 
 
-
-
-
-                                                                                                                            8
+                                                                                               8
 
 ## Page 10
 
 Traditional use of computers
 
-
-         Human rules
-
-                                                   Answers
+          Human rules
+                                                  Answers
                                Computer
-              Data
-
+             Data
 
 
 Machine learning at training phase
 
+             Answers
+                                                   Data-based rules
+                               Computer
+             Data
 
-              Answers
-
-                                                       Data-based rules
-                                Computer
-              Data
-
-
-
-                                                                                                            9
+                                                                                     9
 
 ## Page 11
 
@@ -198,14 +156,13 @@ on data analysis…
     biometric identification, spam detection,…
 • Data mining
     Clicks on webpages, searches on Google, …
-•  Anomaly detection
-   Abnormal credit card transactions, anomalous recordings of sensors in a
+•   Anomaly detection
+    Abnormal credit card transactions, anomalous recordings of sensors in a
     nuclear plant,…
 • Understanding of the brain behavior
 
 
-
-                                                                                                        11
+                                                                                                                   11
 
 ## Page 13
 
@@ -214,83 +171,126 @@ on data analysis…
 ## Page 14
 
 label
-                                                                           database                                                                                                                    scalar
-                                                                                               feature   Fig:      - vhaelruee (regression problem)
-                                                                                                                                                                          (classification                                                                                                                           vectors                                                                                                                                              problem)                                                                                   - discrete
-                       Three types of learning
+                                                                                                                                          database
+                                                                                                                                                                         scalar
+                                                                                                                                                                         - vhaelruee(regression problem)
+                                                                                                                                         feature         Fig:
+                                                                                                                                                                                           (classification
+                                                                                                                                            vectors
+                                                                                                                                                                                                problem)
+                                                                                                                                                                         - discrete
 
-            We want to build a machine that learns how to take decisions out of sensorial
-                  data (feature vectors)            ,…                                               x1, x2, x3, x4
+                                                                         Three types of learning
 
-                 There are three main approaches to machine learning:
 
-                    1.  Supervised learning: the learning rule is provided with the desired
-                       outputs            ,… for each given input, and the objective is generating                                      y1, y2, y3, y4
-                        the right output when fed with a new input.
+                                   We want to build a machine that learns how to take decisions out of sensorial
+
+                                   data (feature vectors) x1, x2, x3, x4 ,…
+
+
+                                   There are three main approaches to machine learning:
+
+
+                                   1.      Supervised learning: the learning rule is provided with the desired
+
+                                           outputs y1, y2, y3, y4 ,… for each given input, and the objective is generating
+                                           the right output when fed with a new input.
+
 database
-                    2.  Unsupervised learning: a model is built for the values of x that can be
- ±:*                      used to explain some phenomenon, to understand the structure of data, to
-                          predict, to communicate, etc.
 
-   No labels
-                    3.  Reinforcement learning: the machine decides some actions                                                                                                a1, a2, a3,…
-                          affecting the environment, and gets some reward (or punishment)                                                                                                               r1, r2 , r3,…
-                   The objective is learning to act in a way that long term accumulated
-                      rewards are maximized.
+                                   2.      Unsupervised learning: a model is built for the values of x that can be
+   ±:*
+                                           used to explain some phenomenon, to understand the structure of data, to
+                                           predict, to communicate, etc.
 
-                          database
-                         Machin      machine is
-                   ±:*                                   rewarded or                                     13                               takes
-                           actions     punished
-                             No eabeis
-                           (Ail             (ri)
+    No labels
+                                   3.
+                                           Reinforcement learning: the machine decides some actions a1, a2, a3,…
+
+                                           affecting the environment, and gets some reward (or punishment) r1, r2 , r3,…
+                                           The objective is learning to act in a way that long term accumulated
+
+                                           rewards are maximized.
+
+                                         database
+                                                                        Machin                              machine is
+                                           ±:*
+                                                                                                                                                                                                         13
+                                                                                                              rewarded or
+                                                                         takes
+
+                                                                       actions
+                                                                                                            punished
+                                               e    is
+                                           No abe
+                                                                    (Ail                                          (ri)
 
 ## Page 15
 
 Generative-
+
 Adversarial
- Learning
+
+Learning
 
 ## Page 16
 
-Jj =ho (Xj)  Model
- - will  capture relevant  characteristics of the
-                                   model
+Jj =ho                        (Xj)                      Model
+
+                           -                                   will             capture relevant                   characteristics             of       the
+                                                                                              model
+
 Description of the supervised learning…
 
+
 Data base
-                                   i=1,…, N    – Feature vectors (observations): xi
-    – Each belonging to one of the c classes (nature states): yi
+
+         – Feature vectors (observations): xi    i=1,…, N
+
+         – Each belonging to one of the c classes (nature states): yi
 
 Objective
-    Design a procedure that learns to associate xi and yi through the
-    function hq
-                           yˆ  h ( x )  MODEL                                                                              j     q       j
-    that depends on some parameters q, using the data base and
-    optimising some loss function                                            (cost function) Example:
-                   q  arg min L y ,   ( x )                                                 hq        MSE =nI Cyi-he (g) ²                                            q
-                                                                                                   5=1Conditioning
-                                ① parameters  optimum segon su error definido (MSE)
-     Is the statistics of vectors known?
-   What are the criteria used to determine the procedure that learns hq?
 
-                                                                                                            15
+         Design a procedure that learns to associate xi and yi through the
+         function hq
+                                                                          yˆ    h         (x      )
+                                                                                                                MODEL
+                                                                             j          q        j
+
+         that depends on some parameters q, using the data base and
+         optimising some loss function
+                                                                                                                                  (cost            function)           Example:
+
+                                                            q        arg min                       ,      ( x)
+                                                                                          L y hq                  
+                                                                                                                                   MSE =n I Cyi-he (g) ²
+                                                                                   q
+                                                                                                                                                 5=1
+Conditioning
+                                                                                                 ①    parameters         optimum         segon         su     error      definido           (MSE)
+         Is the statistics of vectors known?
+
+         What are the criteria used to determine the procedure that learns hq?
+
+                                                                                                                                                                                                             15
 
 ## Page 17
 
 An example: define a machine that identifies handwritten digits
-between 0 and 9?                                 Ii
+between 0 and 9?
+                                                                                       Ii
 
-                                                 ↓
-                                                can be
-                                                  considered
-                                      Random
-                                                        variables
+                                                                                       ↓
+                                                                                   can be
+                                                                                    considered
 
-                                                   as they can
-                                           be written
-                                                    randomly depending
-                                              on many things.
+                                                                                    Random
+                                                                                     variables
+
+                                                                                    as   they can
+                                                                                   be   written
+                                                                                 randomly      depending
+                                                                                   on   many     things.
 The decision algorithm will select one or another digit without explicit
 rules, but learning from examples. What are in this case xi and yi?
 
@@ -298,38 +298,39 @@ rules, but learning from examples. What are in this case xi and yi?
 
 ## Page 18
 
--  ¥:]
-     Two main types of supervised learning…
+-   ¥:]
 
-                                                                x2
-         Classification
-①       The desired outputs yi are discrete
-          class labels. The goal is to classify
-       new inputs x correctly.
+             Two main types of supervised learning…
+
+                                                                          x2
+             Classification
+①
+             The desired outputs yi are discrete
+             class labels. The goal is to classify
+             new inputs x correctly.
+
+                                                                                                           x1
+
+             Regression
+             The desired outputs yi are continous
+②
+             valued. The goal is to predict the
+             output correctly for new inputs.
 
 
-                                                                                             x1
-
-        Regression
-       The desired outputs yi are continous②
-         valued. The goal is to predict the
-         output correctly for new inputs.
-
-
-
-
-
-                                                                                                                                       17
+                                                                                                                                      17
 
 ## Page 19
 
 Practical examples
 
 Example 1: Symbol detection in a Gaussian communication channel
-
-                                                                          XI, i                                                        =
-                                                                         xa.:]Processing:
-Down-conversion and                                           Yie  4. QAM
+                                                                                                                              XI, i
+                                                                                                                         =
+                                                                                                                              xa.:]
+Processing:
+Down-conversion and
+                                                                                                                        Yie        4. QAM
 matched filters
 Feature extraction:
 I/Q Sampling
@@ -337,81 +338,67 @@ Decision: MAP detection
 
 
 
-
-
-                                                                                                          18
+                                                                                                                                             18
 
 ## Page 20
 
 Example 2: Classification of salmons or sea bass
 
- Features are extracted the CCD image (e.g. brightness, length, width)
- and a computer takes decisions that are executed by the robot.
-                                                Xs, i]                                =/
-                                      ✗ sb, i
+Features are extracted the CCD image (e.g. brightness, length, width)
+and a computer takes decisions that are executed by the robot.
+                                                                                                  Xs, i]
+                                                                                              =/
+                                                                                                ✗ sb, i
 
-
-                                              scum
-                                   fit
-                                                    SEA BASS
-
-
+                                                                                                     scum
+                                                                                         fit
+                                                                                                   SEA BASS
 
 
 
-                                                                                                          19
+                                                                                                         19
 
 ## Page 21
 
 Example 3: Diagnose of heart disease
-
- Data base SHEART
-
+  Data base SHEART
 
   Feature vectors (blood analitics, tobacco, family history, obesity,
   alcohol consumption, age, etc.) can be used to
-    • Predict the risk of a heart attack onset.
-    • Identify the most relevant features for prediction.
+         • Predict the risk of a heart attack onset.
+         • Identify the most relevant features for prediction.
 
 
-
-
-
-                                                                                                          20
+                                                                                                         20
 
 ## Page 22
 
 SHEART. Sample of males in a heart-disease high-risk region
 of the Western Cape, South Africa.
 
-     • sbp             systolic blood pressure
-     • tobacco       cumulative tobacco (kg)
-     • ldl           low density lipoprotein cholesterol
-     • adiposity
-     • famhist        family history of heart disease (Present, Absent)
-     • typea         type-A behavior
-     • obesity
-     • alcohol        current alcohol consumption
-     • age           age at onset
-     • chd            response, coronary heart disease
+          • sbp               systolic blood pressure
+          • tobacco           cumulative tobacco (kg)
+          • ldl               low density lipoprotein cholesterol
+          • adiposity
+          • famhist           family history of heart disease (Present, Absent)
+          • typea             type-A behavior
+          • obesity
+          • alcohol           current alcohol consumption
+          • age               age at onset
+          • chd               response, coronary heart disease
 
-sbp  tob   ldl   Adip.  fa  A   Ob.  alc   age
- 160   12   5.73  23.11  1   49   25.3  97.2  52
 
-                                                                                                           21
+sbp       tob       ldl       Adip. fa            A         Ob.       alc       age
+
+160         12      5.73 23.11              1       49      25.3 97.2             52
+
+                                                                                                          21
 
 ## Page 23
 
 Scatter plot of SHEART
-
-
-
-
 None of the features
 is Gaussian!
-
-
-
 
 
                                                                                                              22
@@ -419,7 +406,6 @@ is Gaussian!
 ## Page 24
 
 Example 3: Diagnose of prostate cancer
-
 
 Search for correlation between the
 prostate specific antigen (PSA) and
@@ -436,39 +422,23 @@ cancer condition:
 
 
 
-
-
-                                                                                                          23
+                                                                                                               23
 
 ## Page 25
 
 Example 4: PHONEME data base
 
-
-
 Sampling freq. = 8KHz
 Log Spectrum
-
-
-aa    ao    dcl     iy      sh
-695  1022 757   1163  872
-
-
+aa      ao     dcl      iy        sh
+695   1022  757    1163   872
 Feature vector size = 64
 
-
-
-
-
-                                                                                                              24
+                                                                                                                                                                     24
 
 ## Page 26
 
 Scatter plot
-
-
-
-
 
                                                                                                       25
 
@@ -476,57 +446,32 @@ Scatter plot
 
 Example 5: Biometrics
 
-
-
-
-
                                                                                                           26
 
 ## Page 28
 
 Example 6: Classification of spam email
-
-         Text file → Statistics of words/characters → Clasiﬁcation
-
+           Text file → Statistics of words/characters → Clasiﬁcation
 
 
-
-
-                                                                                                            28
+                                                                                                           28
 
 ## Page 29
 
 Example 7: Browsers
 
-
-
-
-
-                                                                                                            29
+                                                                                                           29
 
 ## Page 30
 
 Example 8: Face recognition(Facebook), smile recognition(photo cameras)
 
-
-
-
-
 Audio clips (Shazam)
-
-
-
-
-
                                                                                                            30
 
 ## Page 31
 
 Example 9: Robotics, recognition of movements
-
-
-
-
 
                                                                                                            31
 
@@ -534,29 +479,17 @@ Example 9: Robotics, recognition of movements
 
 Example 10: Reinforcement learning
 
-
-
-
-
                                                                                                            32
 
 ## Page 33
 
 Example 11: Recommendation systems (Amazon, Netflix)
 
-
-
-
-
-                                                                                                            33
+                                                                                                           33
 
 ## Page 34
 
 Example 12: Crowdsourcing
-
-
-
-
 
                                                                                                            34
 
@@ -564,25 +497,13 @@ Example 12: Crowdsourcing
 
 Example 12: Natural language applications
 
+                                                                  Amazon’s Alexa
 
-
-
-
-                                                       Amazon’s Alexa
-
-
-
-
-
-                                                                                                            35
+                                                                                                           35
 
 ## Page 36
 
 Example 13: Forecast of hipoglucemia on mobile devices
-
-
-
-
 
                                                                                                            36
 
@@ -590,19 +511,11 @@ Example 13: Forecast of hipoglucemia on mobile devices
 
 Example 14: Generative intelligence
 
-
-
-
-
-                                                                                                                         37
+                                                                                                                        37
 
 ## Page 38
 
 Some applications per demand sector
-
-
-
-
 
                                                                                                                             38
 
@@ -610,21 +523,13 @@ Some applications per demand sector
 
 Some applications per demand sector
 
-
-
-
-
                                                                                                                              39
 
 ## Page 40
 
 Main AI companies…
 
-
-
-
-
-                                                                                                                              40
+                                                                                                                             40
 
 ## Page 41
 
@@ -632,18 +537,11 @@ Almost any Internet-based company use machine learning: the business is no
 longer in owning the physical asset, but on how to manage it smartly.
 
 
-
-
-
                                                                                                             41
 
 ## Page 42
 
 Main world-wide investors
-
-
-
-
 
                                                                                                                              42
 
@@ -658,22 +556,15 @@ Cycles for new technologies (2023)
 ## Page 45
 
 Other valuable skills in data science engineering
-                     (that will not be covered in this course)
+                                 (that will not be covered in this course)
 
-
-
-            • R/Python programming languages
-
-            • Deep learning tools (TensorFlow, Theano, Caffe)
+                        • R/Python programming languages
+                        • Deep learning tools (TensorFlow, Theano, Caffe)
 pose
-            • SQL and MySQL
+                        • SQL and MySQL
 veri.
-            • Data visualization tools (Tableau, Spotfire, Carto…)
-
-            • Data warehousing (Sparkle, Hadoop, Pig, Hive, MapReduce, Flume)
-
-
-
+                        • Data visualization tools (Tableau, Spotfire, Carto…)
+                        • Data warehousing (Sparkle, Hadoop, Pig, Hive, MapReduce, Flume)
 
 
                                                                                                                                50
@@ -686,48 +577,74 @@ veri.
 
 A posible software architecture for data analysis
 
-
-
-
-
                                                                                                    52
 
 ## Page 48
 
 Pre-processing
-                          Course overview
-                             Techniques
-                     PCA (lecture 3)
-   Feature          MDA (lecture 3)
-   selection
+
+                                                                                              Course overview
+                                              Techniques
+
+                                            PCA (lecture 3)
+      Feature                               MDA (lecture 3)
+
+     selection
 
 
 
-                                Density function                                                                   ClassifierClassification                                         for classes
-                                              LDA                                                              Linear discriminant                                       Parametrized                                                          Quadratic discriminant1 GDA                                        Gaussian                                                                          (lecture 2)
 
-                                                             K-nearest neighbours2
-                                     Non-parametric           Fuzzy logic
-                                                                          (lecture 4)                 1. Useful only if covariance                                                                                                Supervised       NO Hyper parameters
-                                                                                                        matrices are not rank
-                                                  SVM3                     deficient.                   even if
-                                                             Neural networks3           2.Useful with the number of                                 Unknown                                                                  Decision trees4              features is very large, even    features ≥ samples
-                                                                  r parameters                                    hyp                                                                          (lecture 4)                 larger that the number of
-                                                                                                               training vectors.
-                                       Parametrized             K-means                  3. Imposes a structure to the
-                                        Gaussian                  (lecture 6)                   classifier irrespective of the
-                                                                                                               training data base.
-                                                                     Clustering               4.Useful when non-numeric                                 Unknown                                                                                                                  Unsupervised                                                                          (lecture 6)                 features are present.
+                                                  Density function
+                                                                                          Classifier
+Classification
+                                                       for classes
+
+
+                                                                                                                LDA
+                                                                                    Linear discriminant
+                                                      Parametrized
+                                                                                 Quadratic discriminant1          GDA
+                                                         Gaussian
+                                                                                          (lecture 2)
+
+
+                                                                                  K-nearest neighbours2
+                                                    Non-parametric                       Fuzzy logic
+                                                                                          (lecture 4)                  1. Useful only if covariance
+                                                   NO Hyper parameters
+                                                                                                                         matrices are not rank
+                                                                                                                         deficient.
+                                                                                             SVM3                                                               even if
+
+                                                                                      Neural networks3                 2.Useful with the number of
+                                                        Unknown
+                                                                                                                                                           features ≥    samples
+                                                                                                                         features is very large, even
+                                                                                       Decision trees4
+                                                                                                                         larger that the number of
+                                                        hyp r parameters                  (lecture 4)
+                                                                                                                         training vectors.
+
+                                                      Parametrized                         K-means                     3. Imposes a structure to the
+                                                         Gaussian                         (lecture 6)                    classifier irrespective of the
+                                                                                                                         training data base.
+
+                                                                                          Clustering                   4.Useful when non-numeric
+                                                        Unknown
+                                                                                          (lecture 6)                    features are present.
+Supervised
+Unsupervised
 
 ## Page 49
 
 Resources
+
 Atenea: Handouts, Exercises, Practice in lab
 
 Labs: Software in Python
 
 Data bases
-   Awesome Public Datasets: https://github.com/awesomedata/awesome-public-datasets
+    Awesome Public Datasets: https://github.com/awesomedata/awesome-public-datasets
     Dept. of Statistics at Stanford Univ.: https://web.stanford.edu/~hastie/ElemStatLearn/
     http://archive.ics.uci.edu/ml/
     https://web.stanford.edu/~hastie/ElemStatLearn/data.html
@@ -742,7 +659,8 @@ Open competitions
      https://signalprocessingsociety.org/get-involved/signal-processing-cup
 
 MOOC
-     https://www.coursera.org/learn/machine-learning                                                                                                           54
+     https://www.coursera.org/learn/machine-learning
+                                                                                                          54
 
 ## Page 50
 

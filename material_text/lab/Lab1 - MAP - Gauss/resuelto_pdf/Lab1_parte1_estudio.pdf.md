@@ -5,19 +5,14 @@
 Machine Learning from Data
 
 Lab 1: MAP and Gaussian data - Part 1
-
 2021-2023 - Veronica Vilaplana - GPI @ IDEAI Research group
 
 
-
 NOTA AÑADIDA POR CODEX
-
 El contenido suministrado por la asignatura se conserva a continuación, en su orden
 original, con las salidas de una ejecución. Toda explicación o código que yo añado está
 marcado AÑADIDO POR CODEX. Al terminar el contenido original hay un apéndice con las
 ejecuciones adicionales que pide el report.
-
-
 
 In [1] · CÓDIGO AÑADIDO POR CODEX
 
@@ -35,8 +30,8 @@ Gaussian data
 In this first part we will work on a classification problem using synthetic data corresponding
 to two classes and three features per class. Features are statistically independent and
 will be characterized by their covariance matrices following Case1 studied in class: same
-                                                      2covariance matrix following this expression: C = σ I
-
+                                                                                          2
+covariance matrix following this expression: C = σ I
 In [2] · Código original · celda 4
 
   import pandas as pd             #import pandas with the alias pd
@@ -51,15 +46,12 @@ In [2] · Código original · celda 4
 1. Data generation
 
 Parameter initialization
-
 The parameter σ will be derived from the desired SNR, given as input:
 
 In [3] · Código original · celda 7
 
   # Input a SNR value (3, 0, -3, 10):
   SNR = 3
-
-
 
 In [4] · Código original · celda 8
 
@@ -70,17 +62,13 @@ In [4] · Código original · celda 8
   # M_Means matrix containing the two mean vectors
   M_Means = 0.5 * dist * np.array([[1, 1, 1],[-1,-1,-1]]) / np.sqrt(n_feat)
 
-
-
 In [5] · Código original · celda 9
 
   # Energy computation
   energy = 0
   for i in range(0,n_classes):
-    energy = energy + np.dot(M_Means[i],M_Means[i])
+     energy = energy + np.dot(M_Means[i],M_Means[i])
   energy = energy / n_classes
-
-
 
 In [6] · Código original · celda 10
 
@@ -89,34 +77,29 @@ In [6] · Código original · celda 10
   sig = energy / SNR
   sig = sig / n_feat
 
-
-
 In [7] · Código original · celda 11
 
   # Covariance matrix
   M_covar = np.zeros(shape=(2,3,3))
   sigma = sig * np.array([1,1])
   for i in range(0,n_classes):
-    M_covar[i,:,:] = sigma[i] * np.eye(N=n_feat,M=n_feat)
-
-
+     M_covar[i,:,:] = sigma[i] * np.eye(N=n_feat,M=n_feat)
 
 In [8] · Código original · celda 12
 
   print(sigma)
   print(M_covar)
 
-
 [0.0417656 0.0417656]
 [[[0.0417656 0.        0.       ]
-  [0.        0.0417656 0.       ]
-  [0.        0.        0.0417656]]
+   [0.        0.0417656 0.       ]
+   [0.        0.        0.0417656]]
 
 ## Page 3
 
 [[0.0417656 0.        0.       ]
-  [0.        0.0417656 0.       ]
-  [0.        0.        0.0417656]]]
+   [0.        0.0417656 0.       ]
+   [0.        0.        0.0417656]]]
 
 Dataset generation
 
@@ -135,8 +118,6 @@ In [9] · Código original · celda 14
   # initialize with a seed such that every execution will raise same random sequences of results
   rng = default_rng(seed=5)
 
-
-
 In [10] · Código original · celda 15
 
   # Dataset Generation
@@ -145,10 +126,10 @@ In [10] · Código original · celda 15
   xdata = np.empty((0,n_feat), float)
   labels = np.empty((0), int)
   for i in range(0,n_classes):
-    ydata = rng.multivariate_normal(mean=M_Means[i,:], cov= M_covar[i,:,:], size= n_samples)
-    ylabels = i * np.ones((n_samples),dtype=int)
-    xdata = np.append(xdata, ydata, axis=0)
-    labels = np.append(labels, ylabels, axis=0)
+     ydata = rng.multivariate_normal(mean=M_Means[i,:], cov= M_covar[i,:,:], size= n_samples)
+     ylabels = i * np.ones((n_samples),dtype=int)
+     xdata = np.append(xdata, ydata, axis=0)
+     labels = np.append(labels, ylabels, axis=0)
 
 
 Histograms
@@ -165,30 +146,28 @@ In [11] · Código original · celda 17
   fig.suptitle('Histograms per class and feature', fontsize=14)
   fig.subplots_adjust(hspace=0.8, wspace=0.4)
   for idfeat in range(0, n_feat):
-    for idclass in range(0, n_classes):
-      #extract data
-      index = labels== idclass
-      xd = xdata[index,idfeat]
-      iax = 2 * idfeat + idclass + 1
+     for idclass in range(0, n_classes):
+         #extract data
+         index = labels== idclass
+         xd = xdata[index,idfeat]
+         iax = 2 * idfeat + idclass + 1
 
 ## Page 4
 
 plt.subplot(3,2,iax)
-      # sns.distplot(xd, fit=norm, kde=False)
-      sns.histplot(xd,  kde=True)
+     # sns.distplot(xd, fit=norm, kde=False)
+     sns.histplot(xd,  kde=True)
+     plt.title('Class %d' %idclass, fontsize=8)
+     plt.xlabel('Feature %d' %idfeat, fontsize=8)
+     plt.axis('auto')
+plt.show()
 
-      plt.title('Class %d' %idclass, fontsize=8)
-      plt.xlabel('Feature %d' %idfeat, fontsize=8)
-      plt.axis('auto')
-
-  plt.show()
 
 
 
 
 
 Scatter plots
-
 Then, we shuffle the data, create a dataframe and plot 2D and 3D scatter plots.
 
 ## Page 5
@@ -207,22 +186,19 @@ In [12] · Código original · celda 19
   #check dataframe
   xdl.head()
 
+            feat1          feat2          feat3    class
 
+0     0.184672       0.613791       0.126803       0
 
-          feat1       feat2       feat3  class
+1     -0.010890      -0.106756      0.056104       1
 
- 0  0.184672   0.613791   0.126803   0
+2     -0.208582      -0.410642      -0.823857      1
 
- 1  -0.010890  -0.106756  0.056104   1
+3     -0.356656      -0.018225      -0.157826      1
 
- 2  -0.208582  -0.410642  -0.823857  1
-
- 3  -0.356656  -0.018225  -0.157826  1
-
- 4  0.194961   -0.012342  0.323853   0
+4     0.194961       -0.012342      0.323853       0
 
 2D Scatter Plot
-
 In [13] · Código original · celda 21
 
   # scatter plot shuffled data
@@ -275,7 +251,6 @@ of the dataset, and the columns represent features or quantities related to each
 elements.
 
 The Features matrix
-
 The information is therefore organized in a two-dimensional numerical array or matrix, the
 features matrix. It is assumed to be two-dimensional, with shape [n_samples, n_features],
 and is usually contained in a NumPy array or a Pandas DataFrame.
@@ -285,7 +260,6 @@ columns refer to features, distinct observations that describe each sample quant
 (real values, boolean or discrete values).
 
 The target array
-
 We also generally work with a label or target array, which is usually one-dimensional, with
 length n_samples, and it is typically contained in a NumPy array or a Pandas Series, with
 continuous numerical values or discrete clases or labels. In the labs we will primarily work
@@ -293,7 +267,6 @@ with one-dimensional target arrays. The target array contains the quantity we wa
 from the data: in statistical terms, it is the dependent variable.
 
 Estimator API
-
 The Estimator API is one of the main APIs implemented by Scikit-learn. It provides a
 consistent interface for a wide range of ML applications that’s why all machine learning
 algorithms in Scikit-Learn are implemented via Estimator API. The object that learns from
@@ -304,22 +277,20 @@ from raw data.
 Typically, the steps for using the Scikit-Learn estimator API are the following:
 
    1. Choose a class of model by importing the appropriate estimator class from Scikit-
-     Learn.
-
+       Learn.
    2. Choose model hyperparameters by instantiating this class with desired values.
-
    3. Arrange data into a features matrix and target vector following the discussion above.
-
    4. Fit the model to the data by calling the fit() method of the model instance.
    5. Apply the Model to new data:
 
 ## Page 9
 
 For supervised learning, often we predict labels for unknown data using the
-          predict() method.
+            predict() method.
 
-          For unsupervised learning, we often transform or infer properties of the data
-          using the transform() or predict() method.
+            For unsupervised learning, we often transform or infer properties of the data
+            using the transform() or predict() method.
+
 
 3. Linear and Quadratic Discriminant Analysis
 
@@ -335,25 +306,19 @@ hyperparameters to tune.
 
 Both LDA and QDA can be derived from simple probabilistic models which model the class
 conditional distribution of the data P(X∣y = k) for each class k. Predictions can then be
-obtained by using Bayes’ rule, for each training sample x ∈Rd
+obtained by using Bayes’ rule, for each training sample x ∈         Rd
 
-                       P(x∣y = k)P(y = k)     P(x∣y = k)P(y = k)
-
-
-
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ​                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ​         P(y = k∣x) =            =
-
-
-
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ​                            P(x)        ∑l P(x∣y = l) ⋅P(y = l)
+                               P(x∣y = k)P(y = k)              P(x∣y = k)P(y = k)
+              P(y = k∣x) =                               =
+                                         P(x)                    P(x∣y = l) ⋅   P(y = l)
+                                                            ∑l
 
 where
 
-                             1             1               t  −1           P(x∣y = k) =                                   exp −  ​(x −μ k ​) Σ k  ​(x −μ k ​)                                       d/2     1/2        ​                         (2π)  ∣Σ k ​∣    (  2             )
+                                        1                  1              −1
+               P(x∣y = k) =                       exp    −   (x −  μk ) tΣ   (x −  μ  )
+                                      d/2                                 k
+                                 (2π)    ∣Σk ∣1/2      (   2                        k )
 
 and we select the class k which maximizes this posterior probability.
 
@@ -362,17 +327,12 @@ QDA
 According to the model above, the log of the posterior is:
 
      log P(y = k∣x) = log P(x∣y = k) + log P(y = k) + Cst
+                             1              1              −1
+                        = −    log ∣Σk∣  −    (x −  μk ) tΣ  (x −  μk) + log P(y = k) + Cst,
+                                                           k
+                             2              2
 
-
-
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ​                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ​                     1                                1               t  −1
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ​           = −  log ∣Σ k ​∣−   ​(x −μ k ​) Σ k  ​(x −μ k ​) + log P(y = k) + Cst,                     2          2
-
-where the constant term Cst corresponds to the denominator P(x) , in addition to other
+where the constant term Cst corresponds to the denominator P(x), in addition to other
 constant terms from the Gaussian. The predicted class is the one that maximises this log-
 posterior.
 
@@ -381,30 +341,28 @@ posterior.
 LDA
 
 LDA is a special case of QDA, where the Gaussians for each class are assumed to share
+the same covariance matrix Σk                =   Σ for all k . This reduces the log posterior to:
 
+                                             1
+                                                               −1
+                log P(y = k∣x) = −             (x −    μk ) tΣ    (x −    μk) +    log P(y = k) + Cst.
+                                             2
 
+                               −1
+The term (x −        μk ) tΣ      (x −     μk) corresponds to the Mahalanobis Distance between the
+sample x and the mean μk.
 
-
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ​the same covariance matrix Σ k = Σ for all k . This reduces the log posterior to:
-
-                          1               t  −1           log P(y = k∣x) = −  ​(x − μ k ​) Σ  (x − μ k ​) + log P(y = k) + Cst.
-                          2
-
-                            t  −1The term (x −μ k ​) Σ  (x − μ k ​) corresponds to the Mahalanobis Distance between the
-sample x and the mean μ ​k.
-
-The Mahalanobis distance tells how close x is from μ ​k, while also accounting for the
+The Mahalanobis distance tells how close x is from μk, while also accounting for the
 variance of each feature. We can thus interpret LDA as assigning x to the class whose
 mean is the closest in terms of Mahalanobis distance, while also accounting for the class
 prior probabilities.
 
 Fit and evaluate a linear and a quadratic classifier
 
-   1. First we will train the classifiers (using the fit method)
+    1. First we will train the classifiers (using the fit method)
 
-   2. Then, we make the predictions (predict) and compute error, confusion matrices and
-     the ROC curve on the training data
+    2. Then, we make the predictions (predict) and compute error, confusion matrices and
+       the ROC curve on the training data
 
 The sklearn.metrics module implements functions assessing prediction error for specific
 purposes.
@@ -419,7 +377,6 @@ In [15] · Código original · celda 28
   from sklearn.metrics import confusion_matrix
   from sklearn.metrics import RocCurveDisplay
 
-
   X_train = xdatas
   y_train = xlabs
 
@@ -431,7 +388,6 @@ In [15] · Código original · celda 28
   print('LDA model priors:',ldamodel.priors_)
   print('LDA model means:',ldamodel.priors_)
   print('LDA models covariance:', ldamodel.covariance_)
-
 
   linear_error = 1. - accuracy_score(y_train,y_tpred_lda)
   print('LDA error: %f' %linear_error)
@@ -454,29 +410,27 @@ In [15] · Código original · celda 28
   print('QDA confusion matrix:')
   print(confusion_matrix(y_train,y_tpred_qda))
 
-
 LDA model priors: [0.5 0.5]
 LDA model means: [0.5 0.5]
 LDA models covariance: [[ 0.04104051  0.00074874 -0.00176448]
- [ 0.00074874  0.04296684  0.00110801]
- [-0.00176448  0.00110801  0.04242311]]
+[ 0.00074874  0.04296684  0.00110801]
+[-0.00176448  0.00110801  0.04242311]]
 LDA error: 0.008500
 LDA confusion matrix:
 [[990  10]
- [  7 993]]
+[  7 993]]
 QDA model priors: [0.5 0.5]
 QDA model means: [0.5 0.5]
 QDA models covariances: [array([[ 0.04054172,  0.0026893 , -0.00195   ],
-       [ 0.0026893 ,  0.04332361,  0.0008884 ],
-       [-0.00195   ,  0.0008884 ,  0.04059503]]), array([[ 0.0415393 , -0.00119182,
+          [ 0.0026893 ,  0.04332361,  0.0008884 ],
+          [-0.00195   ,  0.0008884 ,  0.04059503]]), array([[ 0.0415393 , -0.00119182,
 -0.00157895],
-       [-0.00119182,  0.04261007,  0.00132761],
-       [-0.00157895,  0.00132761,  0.04425119]])]
+          [-0.00119182,  0.04261007,  0.00132761],
+          [-0.00157895,  0.00132761,  0.04425119]])]
 QDA error: 0.008500
 QDA confusion matrix:
 [[990  10]
- [  7 993]]
-
+[  7 993]]
 
 NOTA AÑADIDA POR CODEX
 
@@ -505,7 +459,7 @@ In [17] · Código original · celda 32
   def mahalanobis(x=None, data=None, cov=None):
     x_minus_mu = x - np.mean(data)
     if not cov:
-      cov = np.cov(data.T)
+       cov = np.cov(data.T)
     inv_covmat = sp.linalg.inv(cov)
     left_term = np.dot(x_minus_mu, inv_covmat)
     mahal = np.dot(left_term, x_minus_mu.T)
@@ -522,10 +476,8 @@ In [17] · Código original · celda 32
   mdist10 = np.mean(md10)
   print(mdist10)
 
-
 26.886829216197853
 26.72582894831203
-
 
 NOTA AÑADIDA POR CODEX
 
@@ -543,11 +495,11 @@ generated samples, we do not expect big differences in performance if we test th
 a test set obtained following the same procedure used for creating the training set. Let's
 check this.
 
-   1. We create a test set with 1000 samples per class, with the same distribution as the
-      training data.
+    1. We create a test set with 1000 samples per class, with the same distribution as the
+       training data.
 
-   2. And test the linear and quadratic classifiers (trained with the training data), compute
-     confusion matrices, error and ROC curves
+    2. And test the linear and quadratic classifiers (trained with the training data), compute
+       confusion matrices, error and ROC curves
 
 Test Set Generation
 
@@ -595,14 +547,12 @@ In [19] · Código original · celda 37
 LDA error: 0.009500
 LDA confusion matrix:
 [[992   8]
- [ 11 989]]
+[ 11 989]]
 QDA error: 0.010000
 QDA confusion matrix:
 [[992   8]
- [ 12 988]]
-
+[ 12 988]]
 In [20] · Código original · celda 38
-
   # ROC curves
   fig, ax = plt.subplots(figsize=(10,4), nrows=1, ncols=2)
   ldaroc = RocCurveDisplay.from_estimator(ldamodel,X_test,y_test, ax=ax[0])
@@ -615,21 +565,20 @@ In [20] · Código original · celda 38
 
 
 
+
+
+
+
 Mahalanobis distance on test set
-
 In [21] · Código original · celda 40
-
   xdata0 = X_test[y_test==0]
   xdata1 = X_test[y_test==1]
-
   md01 = mahalanobis(x = xdata0, data = xdata1)
   mdist01 = np.mean(md01)
   print(mdist01)
-
   md10 = mahalanobis(x = xdata1, data = xdata0)
   mdist10 = np.mean(md10)
   print(mdist10)
-
 
 26.46271472962466
 26.82570658822263
@@ -641,100 +590,95 @@ NOTA AÑADIDA POR CODEX
 APÉNDICE AÑADIDO — Ejecuciones del report Q2 a Q5.
 
 La ejecución original anterior corresponde a SNR = 3 dB. Las tres ejecuciones siguientes
-cambian la SNR a 0, −3 y −10 dB y repiten el mismo entrenamiento y test independiente
-(1000 muestras por clase en cada conjunto). Los valores SNR de las celdas originales se
-conservan. Las ROC y las matrices que siguen son de TEST.
 
+cambian la SNR a 0, −3 y −10 dB y repiten el mismo entrenamiento y test independiente
+
+(1000 muestras por clase en cada conjunto). Los valores SNR de las celdas originales se
+
+conservan. Las ROC y las matrices que siguen son de TEST.
 
 
 In [22] · CÓDIGO AÑADIDO POR CODEX
 
-  # CÓDIGO AÑADIDO POR CODEX
-  # Ejecuciones adicionales del mismo experimento para Q2 a Q5.
-  # El bloque original anterior permanece sin cambios.
-  from sklearn.metrics import roc_auc_score
+# CÓDIGO AÑADIDO POR CODEX
+# Ejecuciones adicionales del mismo experimento para Q2 a Q5.
+# El bloque original anterior permanece sin cambios.
+from sklearn.metrics import roc_auc_score
 
-  def distancia_cuadrada_corregida(x, referencia):
-      # Media por variable: corrección explicada, sin sustituir la función original.
-      z = x - referencia.mean(axis=0)
-      C = np.cov(referencia.T, ddof=1)
-      return np.einsum('ij,ij->i', z, np.linalg.solve(C, z.T).T).mean()
+def distancia_cuadrada_corregida(x, referencia):
+     # Media por variable: corrección explicada, sin sustituir la función original.
+     z = x - referencia.mean(axis=0)
+     C = np.cov(referencia.T, ddof=1)
+     return np.einsum('ij,ij->i', z, np.linalg.solve(C, z.T).T).mean()
 
-  def ejecutar_parte1(snr_db):
-      rng_local = np.random.default_rng(5)
-      shuffle = np.random.RandomState(5)
-      medias = 0.5 * np.array([[1,1,1],[-1,-1,-1]]) / np.sqrt(3)
-      C = (0.25 / (10**(snr_db/10)) / 3) * np.eye(3)
-      y = np.repeat([0,1], 1000)
-      def generar():
-          X = np.vstack([rng_local.multivariate_normal(m, C, 1000) for m in medias])
-          orden = shuffle.permutation(len(X))
-          return X[orden], y[orden]
-      Xtr, ytr = generar()
-      Xte, yte = generar()
-      modelos = [LinearDiscriminantAnalysis(solver='svd', store_covariance=True),
-                 QuadraticDiscriminantAnalysis(store_covariance=True)]
-      resultado = {'snr_db': snr_db}
-      fig, axs = plt.subplots(1, 2, figsize=(10, 4))
-      for nombre, modelo, ax in zip(['LDA','QDA'], modelos, axs):
-          modelo.fit(Xtr, ytr)
-          pred = modelo.predict(Xte)
-          err = 1 - accuracy_score(yte, pred)
-          cm = confusion_matrix(yte, pred)
-          auc = roc_auc_score(yte, modelo.decision_function(Xte))
-          resultado[nombre.lower()+'_error'] = float(err)
-          print(f'{nombre} | SNR={snr_db} dB | error TEST={err:.4f} | AUC={auc:.6f}')
-          print('Matriz de confusión (filas reales, columnas predichas):')
-          print(cm)
-          RocCurveDisplay.from_estimator(modelo, Xte, yte, ax=ax, name=nombre)
-          ax.set_title(nombre)
-      fig.suptitle(f'ROC sobre TEST · SNR {snr_db} dB')
-      fig.tight_layout()
-      plt.show()
-      x0, x1 = Xte[yte==0], Xte[yte==1]
-      print('Mahalanobis ORIGINAL (media de distancias cuadradas):')
-      print('0 a 1:', float(np.mean(mahalanobis(x=x0, data=x1))))
-      print('1 a 0:', float(np.mean(mahalanobis(x=x1, data=x0))))
+def ejecutar_parte1(snr_db):
+     rng_local = np.random.default_rng(5)
+     shuffle = np.random.RandomState(5)
+     medias = 0.5 * np.array([[1,1,1],[-1,-1,-1]]) / np.sqrt(3)
+     C = (0.25 / (10**(snr_db/10)) / 3) * np.eye(3)
+     y = np.repeat([0,1], 1000)
+     def generar():
+         X = np.vstack([rng_local.multivariate_normal(m, C, 1000) for m in medias])
+         orden = shuffle.permutation(len(X))
+         return X[orden], y[orden]
+     Xtr, ytr = generar()
+     Xte, yte = generar()
+     modelos = [LinearDiscriminantAnalysis(solver='svd', store_covariance=True),
+                QuadraticDiscriminantAnalysis(store_covariance=True)]
+     resultado = {'snr_db': snr_db}
+     fig, axs = plt.subplots(1, 2, figsize=(10, 4))
+     for nombre, modelo, ax in zip(['LDA','QDA'], modelos, axs):
+         modelo.fit(Xtr, ytr)
+         pred = modelo.predict(Xte)
+         err = 1 - accuracy_score(yte, pred)
+         cm = confusion_matrix(yte, pred)
+         auc = roc_auc_score(yte, modelo.decision_function(Xte))
+         resultado[nombre.lower()+'_error'] = float(err)
+         print(f'{nombre} | SNR={snr_db} dB | error TEST={err:.4f} | AUC={auc:.6f}')
+         print('Matriz de confusión (filas reales, columnas predichas):')
+         print(cm)
+         RocCurveDisplay.from_estimator(modelo, Xte, yte, ax=ax, name=nombre)
+         ax.set_title(nombre)
+     fig.suptitle(f'ROC sobre TEST · SNR {snr_db} dB')
+     fig.tight_layout()
+     plt.show()
+     x0, x1 = Xte[yte==0], Xte[yte==1]
+     print('Mahalanobis ORIGINAL (media de distancias cuadradas):')
+     print('0 a 1:', float(np.mean(mahalanobis(x=x0, data=x1))))
+     print('1 a 0:', float(np.mean(mahalanobis(x=x1, data=x0))))
 
 ## Page 16
 
 print('Mahalanobis CORREGIDO (media por variable, función añadida):')
-      print('0 a 1:', float(distancia_cuadrada_corregida(x0, x1)))
-      print('1 a 0:', float(distancia_cuadrada_corregida(x1, x0)))
-      return resultado
-
+     print('0 a 1:', float(distancia_cuadrada_corregida(x0, x1)))
+     print('1 a 0:', float(distancia_cuadrada_corregida(x1, x0)))
+     return resultado
 
 
 NOTA AÑADIDA POR CODEX
-
 Complemento de Q5 para la ejecución original de 3 dB. La tabla del report resuelto usa
 la media por variable. La salida original se conserva arriba y aquí se muestra el cálculo
 corregido, sin reemplazar la función de la asignatura.
 
-
-
 In [23] · CÓDIGO AÑADIDO POR CODEX
 
-  # CÓDIGO AÑADIDO POR CODEX
-  print('Medias reales de los modelos:')
-  print('LDA:', ldamodel.means_)
-  print('QDA:', qdamodel.means_)
-  x0, x1 = X_test[y_test==0], X_test[y_test==1]
-  print('SNR 3 dB · D² corregida 0 a 1:', distancia_cuadrada_corregida(x0,x1))
-  print('SNR 3 dB · D² corregida 1 a 0:', distancia_cuadrada_corregida(x1,x0))
-
+# CÓDIGO AÑADIDO POR CODEX
+print('Medias reales de los modelos:')
+print('LDA:', ldamodel.means_)
+print('QDA:', qdamodel.means_)
+x0, x1 = X_test[y_test==0], X_test[y_test==1]
+print('SNR 3 dB · D² corregida 0 a 1:', distancia_cuadrada_corregida(x0,x1))
+print('SNR 3 dB · D² corregida 1 a 0:', distancia_cuadrada_corregida(x1,x0))
 
 Medias reales de los modelos:
 LDA: [[ 0.29176912  0.2967645   0.29196787]
- [-0.2844581  -0.28867987 -0.27971449]]
+[-0.2844581  -0.28867987 -0.27971449]]
 QDA: [[ 0.29176912  0.2967645   0.29196787]
- [-0.2844581  -0.28867987 -0.27971449]]
+[-0.2844581  -0.28867987 -0.27971449]]
 SNR 3 dB · D² corregida 0 a 1: 26.47928369768203
 SNR 3 dB · D² corregida 1 a 0: 26.823923163033665
 
-
 NOTA AÑADIDA POR CODEX
-
 Ejecución adicional — SNR = 0 dB.
 
 Mismo modelo generador, mismas medias, misma semilla y mismo tamaño de train/test.
@@ -742,25 +686,25 @@ Solo cambia el ruido mediante la SNR. Se muestran errores, matrices de confusió
 las dos versiones de Mahalanobis. A menor SNR, observa el aumento del error y cómo la
 ROC se acerca a la diagonal.
 
-
-
 In [24] · CÓDIGO AÑADIDO POR CODEX
 
-  # CÓDIGO AÑADIDO POR CODEX
-  resultado_snr_0 = ejecutar_parte1(0)
-
+# CÓDIGO AÑADIDO POR CODEX
+resultado_snr_0 = ejecutar_parte1(0)
 
 LDA | SNR=0 dB | error TEST=0.0425 | AUC=0.992320
 Matriz de confusión (filas reales, columnas predichas):
 [[956  44]
- [ 41 959]]
+[ 41 959]]
 QDA | SNR=0 dB | error TEST=0.0425 | AUC=0.992313
 Matriz de confusión (filas reales, columnas predichas):
 
 ## Page 17
 
 [[956  44]
- [ 41 959]]
+[ 41 959]]
+
+
+
 
 
 
@@ -773,32 +717,25 @@ Mahalanobis CORREGIDO (media por variable, función añadida):
 0 a 1: 14.805438863903042
 1 a 0: 15.055335801685965
 
-
 NOTA AÑADIDA POR CODEX
-
 Ejecución adicional — SNR = -3 dB.
-
 Mismo modelo generador, mismas medias, misma semilla y mismo tamaño de train/test.
 Solo cambia el ruido mediante la SNR. Se muestran errores, matrices de confusión, ROC y
 las dos versiones de Mahalanobis. A menor SNR, observa el aumento del error y cómo la
 ROC se acerca a la diagonal.
 
-
-
 In [25] · CÓDIGO AÑADIDO POR CODEX
-
-  # CÓDIGO AÑADIDO POR CODEX
-  resultado_snr_menos3 = ejecutar_parte1(-3)
-
+# CÓDIGO AÑADIDO POR CODEX
+resultado_snr_menos3 = ejecutar_parte1(-3)
 
 LDA | SNR=-3 dB | error TEST=0.1110 | AUC=0.957424
 Matriz de confusión (filas reales, columnas predichas):
 [[881 119]
- [103 897]]
+[103 897]]
 QDA | SNR=-3 dB | error TEST=0.1110 | AUC=0.957379
 Matriz de confusión (filas reales, columnas predichas):
 [[881 119]
- [103 897]]
+[103 897]]
 
 ## Page 18
 
@@ -808,7 +745,6 @@ Mahalanobis ORIGINAL (media de distancias cuadradas):
 Mahalanobis CORREGIDO (media por variable, función añadida):
 0 a 1: 8.933290049992106
 1 a 0: 9.137836066321533
-
 
 NOTA AÑADIDA POR CODEX
 
@@ -820,26 +756,25 @@ las dos versiones de Mahalanobis. A menor SNR, observa el aumento del error y c�
 ROC se acerca a la diagonal.
 
 
-
 In [26] · CÓDIGO AÑADIDO POR CODEX
 
-  # CÓDIGO AÑADIDO POR CODEX
-  resultado_snr_menos10 = ejecutar_parte1(-10)
-
+# CÓDIGO AÑADIDO POR CODEX
+resultado_snr_menos10 = ejecutar_parte1(-10)
 
 LDA | SNR=-10 dB | error TEST=0.2890 | AUC=0.785035
 Matriz de confusión (filas reales, columnas predichas):
 [[708 292]
- [286 714]]
+[286 714]]
 QDA | SNR=-10 dB | error TEST=0.2925 | AUC=0.783575
 Matriz de confusión (filas reales, columnas predichas):
 [[702 298]
- [287 713]]
+[287 713]]
 
 ## Page 19
 
 Mahalanobis ORIGINAL (media de distancias cuadradas):
 0 a 1: 4.162377745490754
+
 1 a 0: 4.3412405393580755
 Mahalanobis CORREGIDO (media por variable, función añadida):
 0 a 1: 4.1711287274622135

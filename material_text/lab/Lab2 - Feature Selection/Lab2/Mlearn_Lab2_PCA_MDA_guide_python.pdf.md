@@ -5,42 +5,56 @@
 MACHINE LEARNING FROM DATA
 
 
-         Lab Session 2 – Feature selection using PCA and MDA
+                           Lab Session 2 – Feature selection using PCA and MDA
 
 
 
 
 
-1.   Goal ......................................................................................................................................................... 2
-2.   Instructions ............................................................................................................................................. 2
-3.   Introduction and previous study ............................................................................................................ 2
-4.  The Phoneme dataset ............................................................................................................................. 3
-   4.1.      Characteristics of the dataset ...................................................................................................... 3
-   4.2.      Classification using all the features or a manually selected subset ............................................. 4
-5.   Feature selection on the Phoneme dataset............................................................................................ 4
-   5.1.     Dimensionality reduction using PCA and MDA ............................................................................ 4
+1.      Goal ......................................................................................................................................................... 2
+2.      Instructions ............................................................................................................................................. 2
+3.      Introduction and previous study ............................................................................................................ 2
+4.      The Phoneme dataset ............................................................................................................................. 3
+    4.1.             Characteristics of the dataset ...................................................................................................... 3
+    4.2.             Classification using all the features or a manually selected subset ............................................. 4
+5.      Feature selection on the Phoneme dataset ............................................................................................ 4
+    5.1.             Dimensionality reduction using PCA and MDA ............................................................................ 4
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 Lab 2: Feature selection – PCA and MDA
-Machine Learning from Data                                                             1
+Machine Learning from Data                                                                                                                                                                 1
 
 ## Page 2
 
 1. Goal
 
 The goal of this session is to
-    •   Use and compare two methods for dimensionality reduction: multiple discriminant analysis (MDA
-        or Fisher discriminant analysis) and principal component analysis (PCA)
-    •   Test the two methods using synthetic and real datasets
+    •    Use and compare two methods for dimensionality reduction: multiple discriminant analysis (MDA
+         or Fisher discriminant analysis) and principal component analysis (PCA)
+    •    Test the two methods using synthetic and real datasets
+
 
 2. Instructions
 
-    •   Download and uncompress the file Mlearn_Lab2.zip
-    •   Answer the questions in the document Mlearn_Lab2_report_surnames.doc
-    •   Write the new code in a Colab Notebook Mlearn_lab2_4_Phoneme_PCA_MDA_surnames.ipynb.
+    •    Download and uncompress the file Mlearn_Lab2.zip
+    •    Answer the questions in the document Mlearn_Lab2_report_surnames.doc
+    •    Write the new code in a Colab Notebook Mlearn_lab2_4_Phoneme_PCA_MDA_surnames.ipynb.
+
+
 
 
 3. Introduction and previous study
@@ -50,7 +64,10 @@ Read the slides corresponding to lecture 3: Feature selection by dimensionality 
 Read and run the code in the Colab Notebook Mlearn_lab2_1_IntroPCA.ipynb to understand the use of
 PCA for dimensionality reduction.
 
+
+
 4. Feature selection on a synthetic Gaussian dataset
+
 
 Now we will use Colab Notebook Mlearn_lab2_2_Synthetic_PCA_MDA.ipynb
 This script generates training and test sets with 3-dimensional vectors (d=3) corresponding to three
@@ -77,7 +94,7 @@ selection. Discuss the results. Analyse the scatter plots in two dimensions and 
 Repeat the previous analysis using a different SNR value, SNR= 0 dB:
 
 Lab 2: Feature selection – PCA and MDA
-Machine Learning from Data                                                             2
+Machine Learning from Data                                                                                        2
 
 ## Page 3
 
@@ -89,11 +106,17 @@ Q4: Use MDA for feature selection. Complete the table with the training and test
 and the quadratic (QC) classifiers when using three, two and one feature, and SNR= 0 dB. Discuss the
 results. Analyse the scatter plots in two dimensions and in one dimension.
 
+
+
 5. The Phoneme dataset
+
+
 
     5.1. Characteristics of the dataset
 
+
 The Phoneme dataset can be found here: https://web.stanford.edu/~hastie/ElemStatLearn/data.html
+
 This is the information provided by the authors:
 
    These data arose from a collaboration between Andreas Buja, Werner
@@ -116,8 +139,8 @@ This is the information provided by the authors:
    breakdown of the 4509 speech frames into phoneme frequencies is as
    follows:
 
-     aa   ao dcl   iy  sh
-    695 1022 757 1163 872
+      aa   ao dcl   iy  sh
+     695 1022 757 1163 872
 
    From each speech frame, we computed a log-periodogram, which is one of
    several widely used methods for casting speech data in a form suitable
@@ -131,30 +154,34 @@ This is the information provided by the authors:
 
 
 
+
 Open Colab Notebook Mlearn_lab2_3_Phoneme.ipynb
+
 Read the notebook and identify code sections for:
 
 Lab 2: Feature selection – PCA and MDA
-Machine Learning from Data                                                             3
+Machine Learning from Data                                                                                        3
 
 ## Page 4
 
-•   Reading the dataset and selecting a subset of 64 features for each observation (from the original vector
-    of size 256)
-•   Removing the sample mean for each observation
-•   Plotting the vectors (using all the 256 features, up to 8kHz)
-•   Dividing the dataset into training (70%) and test (30%) subsets. Note that the partition is random and
-      it keeps the same proportion of training/test observations for each class
-•   Classifying the data using linear and quadratic classifiers
-•   Computing error probabilities and confusion matrices
-•  When using 2 features, showing a scatter plot and decision boundaries between classes.
+•    Reading the dataset and selecting a subset of 64 features for each observation (from the original vector
+     of size 256)
+•    Removing the sample mean for each observation
+•    Plotting the vectors (using all the 256 features, up to 8kHz)
+•    Dividing the dataset into training (70%) and test (30%) subsets. Note that the partition is random and
+     it keeps the same proportion of training/test observations for each class
+•    Classifying the data using linear and quadratic classifiers
+•    Computing error probabilities and confusion matrices
+•    When using 2 features, showing a scatter plot and decision boundaries between classes.
 
 
-    5.2. Classification using all the features or a manually selected subset
+     5.2. Classification using all the features or a manually selected subset
+
 
 Run the code in Mlearn_lab2_3_Phoneme.ipynb
 
 Answer the following questions:
+
 
 Q5. Include the plots of the phoneme spectra.
 
@@ -175,20 +202,24 @@ discuss the results.
 Q9. Include the scatter plot and decision boundaries. Discuss the results.
 
 
-6. Feature selection on the Phoneme dataset
 
-    6.1. Dimensionality reduction using PCA and MDA
+
+6.   Feature selection on the Phoneme dataset
+
+     6.1. Dimensionality reduction using PCA and MDA
 
 Previously we have reduced the dimensionality of the Phoneme dataset by observing the data and manually
 selecting features. In this section we will reduce dimensionality following a principal component analysis
 criterion.
+
 Edit a new Colab Notebook named Mlearn_lab2_4_Phoneme_PCA_MDA_surname.ipynb
 
 Write the code to:
 Read the complete dataset (256-dimensional vectors). Perform feature selection using PCA, and then apply
 a linear and a quadratic classifier. Compute the training and test classification error for the two classifiers
+
 Lab 2: Feature selection – PCA and MDA
-Machine Learning from Data                                                             4
+Machine Learning from Data                                                                                                 4
 
 ## Page 5
 
@@ -219,5 +250,13 @@ dmax features
 
 
 
+
+
+
+
+
+
+
+
 Lab 2: Feature selection – PCA and MDA
-Machine Learning from Data                                                             5
+Machine Learning from Data                                                                                               5

@@ -5,43 +5,57 @@
 MACHINE LEARNING FROM DATA
 
 
-          Lab Session 7 – Decision trees and Random Forests
+                              Lab Session 7 – Decision trees and Random Forests
 
 
 
-1.   Goal ......................................................................................................................................................... 2
-2.   Instructions ............................................................................................................................................. 2
-3.   Previous study ........................................................................................................................................ 2
-4.   Ionosphere dataset ................................................................................................................................. 2
-   4.1.      Characteristics of the dataset ...................................................................................................... 2
-   4.2.      Classification using decision trees ............................................................................................... 3
-   4.3.      Classification using random forests ............................................................................................. 3
-5.  MNIST dataset ........................................................................................................................................ 4
+1.      Goal ......................................................................................................................................................... 2
+2.      Instructions ............................................................................................................................................. 2
+3.      Previous study ........................................................................................................................................ 2
+4.      Ionosphere dataset ................................................................................................................................. 2
+    4.1.             Characteristics of the dataset ...................................................................................................... 2
+    4.2.             Classification using decision trees ............................................................................................... 3
+    4.3.             Classification using random forests ............................................................................................. 3
+5.      MNIST dataset ........................................................................................................................................ 4
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 Lab 7: Decision trees and Random Forests
-Machine Learning from Data                                                                     1
+Machine Learning from Data                                                                                                                                                                                    1
 
 ## Page 2
 
-1. Goal
+1.   Goal
 
 The goal of this session is to
-    •   Learn how to use decision trees to solve a classification problem
-    •   Learn to prune a decision tree
-    •   Learn to train a random forest classifier
-    •   Solve the Ionosphere classification problem with decision trees and random forests
-    •   Solve the MNIST classification problem with random forests.
+     •    Learn how to use decision trees to solve a classification problem
+     •    Learn to prune a decision tree
+     •    Learn to train a random forest classifier
+     •    Solve the Ionosphere classification problem with decision trees and random forests
+     •    Solve the MNIST classification problem with random forests.
 
-2. Instructions
 
-    •   Download and uncompress the file Mlearn_Lab7.zip
-    •   Answer the questions in the document Mlearn_Lab7_report.docx
+2.   Instructions
 
-3. Previous study
+     •    Download and uncompress the file Mlearn_Lab7.zip
+     •    Answer the questions in the document Mlearn_Lab7_report.docx
+
+
+
+3.   Previous study
 
 Read the slides corresponding to lecture 4.4: Decision trees.
 
@@ -52,12 +66,16 @@ In the second part you will use decision trees and random forest on the Ionosphe
 task is to classify radar returns from the ionosphere. Finally, you will train a random forest classifier to
 solve the MNIST classification problem
 
-4. Ionosphere dataset
-   4.1. Characteristics of the dataset
+
+
+4.   Ionosphere dataset
+
+     4.1. Characteristics of the dataset
 
 The dataset can be found here: https://archive.ics.uci.edu/ml/datasets/ionosphere
 
 This is the information provided for the dataset:
+
 This radar data was collected by a system in Goose Bay, Labrador. This
 system consists of a phased array of 16 high-frequency antennas with a
 total transmitted power on the order of 6.4 kilowatts. See the paper
@@ -72,18 +90,21 @@ pulse numbers for the Goose Bay system. Instances in this databse are
 described by 2 attributes per pulse number, corresponding to the
 complex values returned by the function resulting from the complex
 electromagnetic signal.
+
 Attribute Information:
 
 -- All 34 are continuous
 Lab 7: Decision trees and Random Forests
-Machine Learning from Data                                                                     2
+Machine Learning from Data                                                                                                           2
 
 ## Page 3
 
 -- The 35th attribute is either "good" or "bad" according to the
 definition summarized above. This is a binary classification task
 
-   4.2. Classification using decision trees
+
+
+       4.2. Classification using decision trees
 
 You will first train a decision tree with the default parameters and then you will try to reduce overfitting
 with two different strategies, controlling the minimum number of samples per leaf, and by pruning the
@@ -123,19 +144,21 @@ Add the necessary code to:
 Q4: Copy and analyze the results (errors, confusion matrices and plots) and compare with the results
 obtained with the previous strategy.
 
-   4.3. Classification using random forests
+
+       4.3. Classification using random forests
 
 Finally, you will train a random forest classifier with the ‘entropy’ criterion, and min_samples_leaf=5.
 
 Q5: Copy and analyze the results (errors, confusion matrices and plots) and compare with the results
 obtained with decision trees.
 
+
 Lab 7: Decision trees and Random Forests
-Machine Learning from Data                                                                     3
+Machine Learning from Data                                                                                                                                                              3
 
 ## Page 4
 
-5. MNIST dataset
+5.   MNIST dataset
 
 Now you will have to train a random forest classifier to solve the MNIST classification problem.
 First import and load the dataset, then select a subset of 15000 images for training and a subset of 2500
@@ -152,5 +175,11 @@ obtained in Lab6 using Neural Networks.
 
 
 
+
+
+
+
+
+
 Lab 7: Decision trees and Random Forests
-Machine Learning from Data                                                                     4
+Machine Learning from Data                                                                                                           4
